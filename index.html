@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Entre nós, Duda e Lê: uma história de amor contada em memórias, fotografias e música."><meta name="theme-color" content="#1c1017"><title>Entre nós, Duda e Lê — Uma história de amor</title><style>
+:root{--cream:#f6e6d3;--rose:#d7a8a2;--accent:#e8bda4;--dark:#1b1119;--p:0;--photo:url('fotos/26.jpeg')}*{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#98656a #170e15}body{margin:0;background:#160e15;color:var(--cream);font:16px/1.7 Georgia,'Times New Roman',serif;overflow-x:hidden}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #f9c7ad;outline-offset:5px}a{color:inherit;text-decoration:none}header{position:fixed;inset:0 0 auto;z-index:20;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:linear-gradient(#170f17e8,transparent);pointer-events:none}header>*{pointer-events:auto}.brand{font-style:italic;font-size:21px;letter-spacing:.02em}.brand span{color:var(--rose)}.status{display:flex;gap:11px;align-items:center;font:12px/1.3 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}.sound{border:1px solid #f6e6d345;background:#23141dbb;display:flex;align-items:center;gap:10px;padding:10px 15px;border-radius:100px;font:12px Arial,sans-serif;letter-spacing:.03em}.bars{display:flex;height:17px;gap:2px;align-items:center}.bars i{width:2px;height:5px;background:var(--accent);border-radius:4px}.sound.playing .bars i{animation:equal .9s infinite alternate}.sound.playing .bars i:nth-child(2){animation-delay:.26s}.sound.playing .bars i:nth-child(3){animation-delay:.5s}@keyframes equal{to{height:17px}}.progress{position:fixed;top:0;left:0;z-index:24;height:2px;background:#e8bda4;width:0%;box-shadow:0 0 12px #f2b6ac}.rail{position:fixed;right:4vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:15px;z-index:21}.rail a{height:10px;width:10px;border:1px solid #d8b2a7b0;border-radius:50%;transition:.35s;position:relative}.rail a.active{background:#f4d2b3;box-shadow:0 0 15px #e8bda4;transform:scale(1.35)}.rail a:hover:before{content:attr(aria-label);position:absolute;right:20px;top:-10px;white-space:nowrap;font:13px Arial;background:#2b1821;padding:5px 10px;border-radius:5px}
+.hero{min-height:100svh;position:relative;isolation:isolate;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#6c384c 0%,#271723 50%,#110b10 90%)}.hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(0deg,#130d16 0%,#25132490 40%,#1b0b1a30 74%,#170c13ab 100%),var(--photo);background-size:cover,300% 200%;background-position:center,0% 0%;opacity:.56;z-index:-2;transform:scale(1.08);filter:saturate(.85)}.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,transparent 15%,#13091490 95%)}.hero-inner{padding:110px 24px 110px;position:relative;z-index:1;animation:reveal 1.3s ease both}.eyebrow{font:12px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.32em;color:#e7bca8;margin:0 0 22px}.hero h1{font-size:clamp(67px,12vw,156px);font-weight:400;letter-spacing:-.085em;line-height:.85;margin:0 0 28px;text-shadow:0 8px 45px #24131f}.hero h1 em{font-weight:400;color:#f5c3b1}.hero p{font-size:clamp(18px,2.2vw,25px);font-style:italic;margin:0 auto 39px;max-width:470px;color:#f7e5d7}.start{display:inline-flex;align-items:center;gap:11px;padding:15px 28px;background:#f5ddd1;color:#39202a;border:0;border-radius:80px;font:13px Arial;letter-spacing:.06em;box-shadow:0 8px 40px #10081065;transition:.25s}.start:hover{background:#fff1df;transform:translateY(-3px)}.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font:10px Arial;letter-spacing:.23em;text-transform:uppercase;color:#f3d3bc;display:grid;justify-items:center;gap:14px}.scroll-hint:after{content:'';width:1px;height:39px;background:linear-gradient(#eed6bd,transparent);animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.25;transform:translateY(6px)}}@keyframes reveal{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.chapter{position:relative;height:145svh;isolation:isolate;background:radial-gradient(ellipse at 69% 48%,var(--tint,#573345),#1b1119 60%,#130c12 100%)}.scene{height:100svh;min-height:610px;position:sticky;top:0;display:grid;grid-template-columns:1fr 1.65fr;align-items:center;padding:84px 8vw 40px 9vw;gap:5vw;overflow:hidden}.chapter:before{content:'';z-index:-1;position:absolute;height:100%;inset:0;background:linear-gradient(180deg,#130c12,transparent 20%,transparent 80%,#130c12);pointer-events:none}.chapter-copy{position:relative;z-index:4;transform:translateY(calc((.48 - var(--p))*75px));max-width:465px}.chapter-copy h2{font-weight:400;font-size:clamp(43px,5.9vw,91px);letter-spacing:-.065em;line-height:.99;margin:0 0 28px}.chapter-copy h2 em{color:#e6aaa3;font-weight:400}.chapter-copy p:not(.eyebrow){color:#ead6cf;font-size:clamp(16px,1.55vw,20px);max-width:340px;margin-bottom:30px}.chapter-copy .open{appearance:none;background:none;border:0;border-bottom:1px solid #cf9c8f;padding:0 0 9px;font:13px Arial;letter-spacing:.09em;display:inline-flex;align-items:center;gap:12px}.open:hover{color:#fff}.open span{font-size:17px}.album{height:min(74vh,660px);min-height:390px;position:relative;perspective:1200px;transform-style:preserve-3d;display:grid;place-items:center;z-index:3}.photo{border:none;position:absolute;left:50%;top:50%;width:57%;aspect-ratio:3/4;max-height:76%;padding:7px 7px 28px;background:#f6e8d8;box-shadow:0 22px 50px #0d070b83;color:#593841;transform-style:preserve-3d;transform:translate(-50%,-50%) translate3d(calc(var(--x)*1%),calc(var(--y)*1%),calc(var(--z)*1px)) rotateZ(calc(var(--r)*1deg)) rotateY(calc(var(--ry)*1deg)) scale(var(--s));transition:transform .12s linear,box-shadow .3s;will-change:transform;overflow:hidden}@media(hover:hover) and (pointer:fine){.photo:hover{box-shadow:0 25px 60px #080308c4;z-index:12!important}}.photo-img{height:100%;width:100%;display:block;background-image:var(--photo);background-size:300% 200%;background-position:var(--bg);background-color:#85585c;filter:saturate(.85);position:relative;overflow:hidden}.photo-img:after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,#fff0db19,transparent 60%,#39122435)}.photo figcaption,.photo .caption{position:absolute;bottom:4px;left:7px;right:7px;font:italic 13px Georgia;text-align:center;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.album .photo:nth-child(3){box-shadow:0 40px 80px #0b050a90}.orbit{position:absolute;inset:8% -2%;border:1px solid #f3cdba12;border-radius:50%;transform:rotate(-24deg) rotateX(55deg);pointer-events:none}.album-index{position:absolute;bottom:1%;left:0;right:0;text-align:center;color:#deb9aa;font:10px Arial;letter-spacing:.18em;text-transform:uppercase}.chapter:nth-child(even) .scene{grid-template-columns:1.65fr 1fr}.chapter:nth-child(even) .chapter-copy{order:2;padding-left:1vw}.chapter:nth-child(even) .album{order:1}.chapter:nth-child(even) .chapter-copy h2{font-size:clamp(43px,5.5vw,84px)}.divider{width:54px;height:1px;background:#e4b39c88;margin:0 0 26px}.finale{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:120px 20px;background:radial-gradient(ellipse at center,#673747,#2b1828 45%,#160e15 82%);overflow:hidden}.finale:before{content:'';position:absolute;inset:0;background:linear-gradient(#170e15a0,#170e15c0),var(--photo);background-size:cover,300% 200%;background-position:center,100% 100%;opacity:.35}.finale>div{position:relative;max-width:720px}.finale h2{font-weight:400;line-height:1.08;letter-spacing:-.06em;font-size:clamp(46px,7vw,105px);margin:0 0 20px}.finale h2 em{font-weight:400;color:#ecc1b0}.finale p{max-width:470px;margin:0 auto 35px;font-size:19px;font-style:italic}.heart{font-size:45px;color:#f2bba9;text-shadow:0 0 25px #f6a3a8;animation:heartbeat 2.1s infinite;margin-bottom:28px}@keyframes heartbeat{0%,45%,100%{transform:scale(1)}20%{transform:scale(1.12)}35%{transform:scale(1.03)}}.prototype{position:absolute;bottom:25px;font:12px Arial;color:#d3a6a3;letter-spacing:.05em}.spark{position:absolute;z-index:1;width:3px;height:3px;border-radius:50%;background:#f6c1ad;opacity:0;box-shadow:0 0 12px #ffc9a8;animation:float var(--d) linear infinite;pointer-events:none}@keyframes float{0%{transform:translateY(35px);opacity:0}25%{opacity:.65}80%{opacity:.18}100%{transform:translateY(-85px);opacity:0}}
+dialog{width:min(850px,95vw);max-height:90svh;border:1px solid #e8bda466;border-radius:18px;padding:20px;background:#21151e;color:#fae7db;box-shadow:0 30px 90px black}dialog::backdrop{background:#0e080de8;backdrop-filter:blur(8px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font:14px Arial;letter-spacing:.06em;padding:0 0 15px}.dialog-head button,.dialog-controls button{border:1px solid #d7a8a25c;background:#36232f;border-radius:50%;width:44px;height:44px;font:24px Arial}.full-photo{height:min(62svh,530px);border-radius:8px;background-image:var(--photo);background-size:300% 200%;background-position:var(--bg);background-color:#7d4b57}.dialog-controls{display:flex;align-items:center;justify-content:space-between;margin-top:15px}.dialog-controls span{font:13px Arial;color:#dfbbad}.dialog-caption{font-style:italic;margin:10px 0 0;text-align:center}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:760px){header{height:64px;padding:0 5vw}.rail{right:13px;gap:12px}.rail a{width:7px;height:7px}.hero h1{font-size:clamp(75px,18vw,110px)}.status{display:none}.hero-inner{padding:90px 22px 100px}.chapter{height:145svh}.scene,.chapter:nth-child(even) .scene{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:0;padding:90px 9vw 52px;align-items:start;min-height:520px}.chapter:nth-child(even) .chapter-copy,.chapter-copy{order:0;padding:0;transform:translateY(calc((.45 - var(--p))*24px))}.chapter:nth-child(even) .album,.album{order:1;height:100%;min-height:250px;max-height:55svh;margin-top:-5px}.chapter-copy h2,.chapter:nth-child(even) .chapter-copy h2{font-size:clamp(37px,10vw,59px);margin:0 0 10px}.chapter-copy p:not(.eyebrow){font-size:15px;line-height:1.45;margin:0 0 10px;max-width:95%}.chapter-copy .eyebrow{font-size:10px;margin-bottom:9px}.divider{display:none}.chapter-copy .open{font-size:11px;padding-bottom:5px}.photo{width:49%;max-height:82%}.album-index{bottom:0}.finale h2{font-size:56px}.finale p{font-size:18px}.sound{padding:8px 12px}.brand{font-size:19px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.chapter{height:100svh}.chapter-copy{transform:none}}
+/* Mobile-first refinements — stable viewport, safe-area and touch interaction */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-x:none}
+body{width:100%;max-width:100%;overflow-x:hidden}
+header{padding-left:max(5vw,env(safe-area-inset-left));padding-right:max(5vw,env(safe-area-inset-right));padding-top:env(safe-area-inset-top);height:calc(78px + env(safe-area-inset-top))}
+.progress{top:0}
+button,a{-webkit-tap-highlight-color:transparent}
+.sound{min-height:44px}
+#viewer{overscroll-behavior:contain;max-height:calc(100svh - 36px);max-width:calc(100vw - 28px);width:min(850px,calc(100vw - 28px));margin:auto}
+#viewer .full-photo{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#viewer .dialog-controls button,#viewer .dialog-head button{flex:none;min-width:44px;min-height:44px}
+@media (hover:none){.start:hover{transform:none}}
+@supports(overflow:clip){body{overflow-x:clip}}
+@media(max-width:760px){
+header{height:calc(64px + env(safe-area-inset-top));padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.hero{min-height:100svh}
+.hero-inner{padding:calc(90px + env(safe-area-inset-top)) 20px calc(90px + env(safe-area-inset-bottom))}
+.hero h1{font-size:clamp(61px,17vw,114px);line-height:.94}
+.hero p{font-size:clamp(18px,4.9vw,24px);line-height:1.4}
+.scroll-hint{bottom:calc(24px + env(safe-area-inset-bottom))}
+.start{min-height:48px;font-size:14px}
+.sound{font-size:13px;min-height:44px;padding:10px 13px}
+.brand{font-size:20px}
+.rail{right:max(2px,env(safe-area-inset-right));gap:0;top:50%}
+.rail a,.rail a.active{width:28px;height:28px;border:0;background:transparent;box-shadow:none;transform:none;display:grid;place-items:center}
+.rail a:after{content:'';width:6px;height:6px;border:1px solid #d8b2a7b0;border-radius:100%;transition:transform .3s,background .3s}
+.rail a.active:after{background:#f7d1b9;transform:scale(1.25);box-shadow:0 0 10px #e8bda4}
+.rail a:hover:before{display:none}
+.chapter{height:calc(100svh + 35svh)}
+.scene,.chapter:nth-child(even) .scene{height:100svh;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;padding:calc(76px + env(safe-area-inset-top)) max(32px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));gap:6px}
+.chapter-copy,.chapter:nth-child(even) .chapter-copy{width:100%;max-width:100%;padding:0}
+.chapter-copy .eyebrow{font-size:11px;letter-spacing:.22em}
+.chapter-copy h2,.chapter:nth-child(even) .chapter-copy h2{font-size:clamp(36px,10.6vw,60px);line-height:1.03;max-width:560px}
+.chapter-copy p:not(.eyebrow){font-size:16px;line-height:1.46;margin:0 0 7px;max-width:100%}
+.chapter-copy .open{min-height:44px;padding:0 0 4px;align-items:center;font-size:13px;letter-spacing:.025em}
+.album,.chapter:nth-child(even) .album{width:100%;height:100%;max-height:none;min-height:0;margin:0;perspective:1000px;isolation:isolate}
+.album .photo{width:min(57%,220px);aspect-ratio:3/4;max-height:76%;max-width:100%;padding:5px 5px 23px;box-shadow:0 12px 35px #110912a0}
+.album-index{font-size:10px;letter-spacing:.12em;bottom:1px}
+.photo .caption{font-size:12px}
+.finale{min-height:100svh;padding:calc(88px + env(safe-area-inset-top)) 24px calc(80px + env(safe-area-inset-bottom))}
+.finale h2{font-size:clamp(43px,11.8vw,67px)}
+.prototype{bottom:calc(18px + env(safe-area-inset-bottom));max-width:calc(100% - 48px);text-align:center;line-height:1.4}
+#viewer{max-width:calc(100vw - 24px);width:calc(100vw - 24px);max-height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 20px);padding:12px;border-radius:16px}
+#viewer .full-photo{height:min(59svh,500px);border-radius:9px}
+.dialog-caption{font-size:14px;line-height:1.35}
+.dialog-head{font-size:14px;padding-bottom:10px}
+.dialog-controls{margin-top:9px}
+}
+@media(max-width:760px) and (max-height:650px){
+.chapter{height:auto;min-height:100svh}
+.scene,.chapter:nth-child(even) .scene{position:relative;height:auto;min-height:100svh;grid-template-rows:auto 300px;padding-top:calc(72px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.chapter-copy h2,.chapter:nth-child(even) .chapter-copy h2{font-size:clamp(34px,10vw,48px)}
+.chapter-copy p:not(.eyebrow){font-size:16px;line-height:1.38}
+.album .photo{max-height:80%}
+.hero-inner{padding-top:calc(72px + env(safe-area-inset-top));padding-bottom:calc(75px + env(safe-area-inset-bottom))}
+#viewer .full-photo{height:min(48svh,350px)}
+}
+@media (orientation:landscape) and (max-height:580px){
+.hero{min-height:100svh}
+.hero-inner{padding:76px 20px 68px}
+.hero h1{font-size:clamp(62px,10vw,106px);margin-bottom:13px}
+.hero p{font-size:18px;margin-bottom:18px}
+.scroll-hint{display:none}
+.chapter{height:auto}
+.scene,.chapter:nth-child(even) .scene{position:relative;min-height:100svh;height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:1fr;padding:80px max(40px,env(safe-area-inset-right)) 24px max(32px,env(safe-area-inset-left));gap:18px}
+.chapter-copy,.chapter:nth-child(even) .chapter-copy{order:0;transform:none}
+.album,.chapter:nth-child(even) .album{order:1;min-height:280px;height:280px}
+.chapter-copy h2,.chapter:nth-child(even) .chapter-copy h2{font-size:clamp(36px,6vw,55px);margin-bottom:14px}
+.chapter-copy p:not(.eyebrow){font-size:16px;line-height:1.35}
+.album .photo{width:47%;max-height:80%}
+#viewer .full-photo{height:42svh}
+.finale{min-height:100svh;padding:80px 24px 50px}
+}
+@media(prefers-reduced-motion:reduce){.chapter{height:auto}.scene,.chapter:nth-child(even) .scene{position:relative}.chapter-copy{transform:none!important}}
+/* Opening relationship clock */
+.hero-inner{width:min(100%,1220px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:24px 60px;padding:calc(108px + env(safe-area-inset-top)) 7vw calc(94px + env(safe-area-inset-bottom))}
+.hero-message{text-align:left}
+.hero-message h1{font-size:clamp(65px,9.3vw,128px)}
+.hero-message .hero-line{margin:0;max-width:440px}
+.hero-inner>.start{grid-column:1/-1;justify-self:center;margin-top:8px}
+.love-clock{position:relative;text-align:center;border:1px solid #f1ccba55;background:linear-gradient(150deg,#38222bc7,#190e18b8);box-shadow:0 20px 65px #160b1a66;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:23px;padding:clamp(18px,3vw,35px);color:#f7e6d8;overflow:hidden}
+.clock-date{font:13px/1.45 Arial,sans-serif;letter-spacing:.035em;color:#e6bcb1;display:flex;align-items:center;justify-content:center;gap:8px}
+.clock-date span{font:22px/1 Georgia;color:#f6c4b7}
+.days-total{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:9px 0 18px}
+#loveDays{font-size:clamp(66px,8.3vw,108px);line-height:.96;font-weight:400;letter-spacing:-.075em;font-variant-numeric:lining-nums tabular-nums;color:#ffe3cd;text-shadow:0 0 36px #efaa8c46}
+.days-label{font:italic 20px/1.3 Georgia;color:#ecc2b5;margin-top:8px}
+.clock-units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid #e5baa83d;padding:12px 0;margin-bottom:18px}
+.clock-units>div{display:grid;justify-items:center;gap:4px}
+.clock-units>div+div{border-left:1px solid #e5baa83d}
+.clock-units strong{font:400 clamp(27px,4vw,43px)/1 Georgia;font-variant-numeric:lining-nums tabular-nums;color:#f9e1cf}
+.clock-units span{font:12px/1.3 Arial;color:#d8b0a6;text-transform:uppercase;letter-spacing:.09em}
+.anniversary{text-align:left}
+.anniversary-top,.anniversary-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.anniversary-top{font:13px/1.3 Arial;color:#e5c7bf}
+.anniversary-top strong{font:400 20px/1.15 Georgia;color:#ffe1c8;white-space:nowrap}
+.anniversary-progress{height:5px;overflow:hidden;border-radius:10px;background:#e9baa327;margin:10px 0 8px}
+.anniversary-progress>div{height:100%;border-radius:10px;background:linear-gradient(90deg,#ad747e,#f4c1a5);width:0;transition:width 1.2s ease}
+.anniversary-bottom{font:11px/1.4 Arial;color:#d4aa9f}
+@media(max-width:760px){
+.hero-inner{display:flex;flex-direction:column;gap:17px;max-width:480px;padding:calc(79px + env(safe-area-inset-top)) max(19px,env(safe-area-inset-right)) calc(76px + env(safe-area-inset-bottom)) max(19px,env(safe-area-inset-left))}
+.hero-message{text-align:center;width:100%}
+.hero-message .eyebrow{font-size:10px;margin-bottom:10px;letter-spacing:.24em}
+.hero-message h1{font-size:clamp(61px,17vw,85px);margin:0 0 10px}
+.hero-message .hero-line{font-size:16px;line-height:1.35;max-width:320px;margin:auto}
+.love-clock{width:100%;padding:15px 18px;border-radius:19px}
+.clock-date{font-size:12px}
+.days-total{margin:6px 0 12px}
+#loveDays{font-size:clamp(58px,18vw,84px)}
+.days-label{font-size:17px;margin-top:4px}
+.clock-units{padding:10px 0;margin-bottom:12px}
+.clock-units strong{font-size:31px}
+.clock-units span{font-size:11px}
+.anniversary-top{font-size:12px}
+.anniversary-top strong{font-size:18px}
+.anniversary-bottom{font-size:11px}
+.hero-inner>.start{margin-top:0}
+.scroll-hint{bottom:calc(12px + env(safe-area-inset-bottom));gap:7px}
+.scroll-hint:after{height:22px}
+}
+@media(orientation:landscape) and (max-height:580px){
+.hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 26px;max-width:1000px;padding:calc(74px + env(safe-area-inset-top)) max(26px,env(safe-area-inset-right)) calc(25px + env(safe-area-inset-bottom)) max(26px,env(safe-area-inset-left))}
+.hero-message{text-align:left}
+.hero-message h1{font-size:clamp(46px,9vw,75px)}
+.hero-message .hero-line{margin:0}
+.love-clock{padding:12px 15px}
+#loveDays{font-size:64px}
+.days-total{margin:5px 0 11px}
+.clock-units{margin-bottom:12px;padding:9px 0}
+}
+/* The official YouTube player stays visible and available while exploring. */
+.music-player[hidden]{display:none!important}
+.music-player{position:fixed;z-index:30;bottom:max(22px,env(safe-area-inset-bottom));right:max(20px,env(safe-area-inset-right));width:min(390px,calc(100vw - 32px));max-width:100%;padding:12px;background:#251721f2;border:1px solid #e9bfa65e;border-radius:16px;box-shadow:0 15px 55px #0b070dd6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.music-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.music-head>div{display:grid;gap:1px;padding-left:3px}
+.music-head strong{font:400 23px/1 Georgia;color:#fce2ce}
+.music-head span{font:12px/1.4 Arial;color:#dcb5a7}
+.music-head button{width:44px;height:44px;flex:none;border:1px solid #e7b9a74f;background:#402a36;border-radius:50%;font:24px/1 Arial}
+.music-video{width:100%;height:max(200px,calc(min(390px,100vw - 32px)*.56));background:#0d080c}
+.music-video iframe{width:100%;height:100%;border:0;display:block}
+.music-link{display:block;text-align:center;font:12px/1.4 Arial;color:#e6bfae;padding:10px 4px 3px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.music-player{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:min(340px,calc(100vw - 20px));padding:10px}.music-video{height:max(200px,calc(min(340px,100vw - 20px)*.56))}}
+@media(orientation:landscape) and (max-height:410px){.music-player{padding:6px;bottom:7px}.music-head{margin-bottom:4px}.music-link{padding:6px 0 0}}
+/* Personal photo collection, retaining the original image proportions. */
+.hero:before{background-size:cover,cover;background-position:center,center 68%;opacity:.53;filter:saturate(.88)}
+.finale:before{background-image:linear-gradient(#170e15a0,#170e15c0),url('fotos/35.jpeg');background-size:cover,cover;background-position:center,center 63%;opacity:.4}
+.photo-img.personal{background-image:none;background:#2b1b22;filter:none}
+.photo-img.personal:after{display:none}
+.photo-img.personal img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+.photo.first-memory{background:#ffedce;box-shadow:0 0 25px #f2bd6e70,0 22px 50px #10070b9c}
+.first-star{display:grid;place-items:center;position:absolute;right:12px;top:12px;z-index:2;min-width:30px;height:30px;padding:2px 6px 0;border-radius:50%;background:#ffdea1;color:#673618;font:700 27px/1 Georgia;box-shadow:0 2px 10px #34202090;pointer-events:none}
+.full-photo{position:relative;display:flex;align-items:center;justify-content:center;background:#1a131b;background-image:none;overflow:hidden}
+.full-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none}
+.full-photo .first-star{min-width:39px;height:39px;font-size:34px}
+.viewer-caption{font:italic 14px Georgia}
+@media(max-width:760px){.photo.first-memory .caption{font-size:10px}.first-star{right:8px;top:8px;min-width:25px;height:25px;font-size:23px}.hero:before{background-position:center,center 55%}}
+/* Light editorial palette — pulled from the photographs, on a white canvas. */
+:root{--cream:#49323a;--rose:#a65e73;--accent:#bc8296;--dark:#fff;--photo:url('fotos/01.jpeg')}
+html{scrollbar-color:#cfa8b4 #f7f1f2}
+body{background:#fff;color:#49323a}
+header{background:linear-gradient(180deg,#fffcf9f7 0%,#fffcf9dc 53%,#fffcf900 100%);color:#51353e}
+.brand{color:#59313e}.brand span{color:#ac6378}
+.status{color:#775766}
+.sound{background:#ffffffdf;color:#68424c;border-color:#dbbec6;box-shadow:0 4px 14px #8d607613;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bars i{background:#a66b80}
+.progress{background:linear-gradient(90deg,#d7a3ac,#bb7d97,#9facdc);box-shadow:0 1px 8px #d4a5b080}
+.rail a{border-color:#bc93a1}.rail a.active{background:#a46077;box-shadow:0 0 10px #c78fa66e}
+.rail a:hover:before{background:#fff;color:#744b59;box-shadow:0 6px 18px #6e4a5720}
+.hero{background:radial-gradient(ellipse at 18% 37%,#f4dfe6 0%,#fcf4f6 44%,#fff 83%);color:#52353f}
+.hero:before{inset:0;background-image:linear-gradient(90deg,#fffcfbf0 0%,#fffafcce 52%,#fffafc6e 100%),url('fotos/01.jpeg');background-size:cover,cover;background-position:center,center 44%;opacity:.31;filter:blur(2px) saturate(.65);transform:scale(1.02)}
+.hero:after{background:linear-gradient(0deg,#fff 0%,#ffffff00 18%,#ffffff00 85%,#fffaf9a1 100%)}
+.hero .eyebrow,.chapter .eyebrow,.finale .eyebrow{color:#975d71}
+.hero h1{color:#53313f;text-shadow:0 7px 30px #70435720}
+.hero h1 em,.chapter-copy h2 em,.finale h2 em{color:#ac687d}
+.hero-message .hero-line{color:#76535e}
+.start{background:#a76c80;color:#fff;box-shadow:0 9px 22px #ba84943b;border:1px solid #9b5f72}
+.start:hover{background:#94596f;color:#fff}
+.scroll-hint{color:#976d7d}.scroll-hint:after{background:linear-gradient(#b6798e,transparent)}
+.love-clock{color:#60414d;background:linear-gradient(145deg,#ffffffed,#fff9fbdc);border:1px solid #e0c8d1;box-shadow:0 20px 54px #b1839730,inset 0 1px 0 #fff}
+.clock-date{color:#956478}.clock-date span{color:#b8778a}
+#loveDays{color:#a8647b;text-shadow:0 8px 25px #b97b9026}
+.days-label{color:#9b6376}
+.clock-units{border-color:#e5cfd7}.clock-units>div+div{border-color:#e5cfd7}
+.clock-units strong{color:#69454f}.clock-units span{color:#98707c}
+.anniversary-top{color:#795564}.anniversary-top strong{color:#a26178}
+.anniversary-progress{background:#efdee5}.anniversary-progress>div{background:linear-gradient(90deg,#c994a8,#a9759a)}
+.anniversary-bottom{color:#8d6874}
+.chapter{color:#513844;background:radial-gradient(ellipse at 68% 46%,var(--tint,#f3e3e7) 0%,#fff 75%)}
+.chapter:before{background:linear-gradient(180deg,#fff 0%,transparent 19%,transparent 81%,#fff 100%)}
+.chapter-copy h2{color:#503741}
+.chapter-copy p:not(.eyebrow){color:#715d64}
+.chapter-copy .open{color:#9b5d72;border-color:#c79aac}
+.chapter-copy .open:hover{color:#6e3f55}
+.divider{background:#cda9b5}
+.orbit{border-color:#b698aa28}
+.photo{background:#fff;color:#754653;box-shadow:0 14px 34px #73506431;border:1px solid #fff}
+.photo .caption{color:#8b6070}
+.album .photo:nth-child(3),.album .photo.first-memory{box-shadow:0 16px 42px #76526745}
+.photo.first-memory{background:#fff8e8;border-color:#e2c08a;box-shadow:0 0 20px #e3c69678,0 16px 42px #76526745}
+.first-star{background:#f6d89e;color:#8b5528;box-shadow:0 2px 10px #52301730}
+.album-index{color:#8f7080}
+.finale{background:radial-gradient(ellipse at center,#f1e0e6,#fcf7f9 52%,#fff 86%);color:#563746}
+.finale:before{background-image:linear-gradient(#ffffffe5,#ffffffe0),url('fotos/35.jpeg');background-size:cover,cover;background-position:center,center 63%;opacity:.55}
+.finale h2{color:#563746}.finale p{color:#765763}
+.heart{color:#ba8697;text-shadow:0 0 24px #ce9bac55}
+.prototype{color:#a27785}
+.spark{background:#ddacb7;box-shadow:0 0 9px #d2a1af6e}
+dialog{background:#fffaf9;color:#5f424d;border:1px solid #e5ccd5;box-shadow:0 30px 90px #5a3b5057}
+dialog::backdrop{background:#5d3e4a86;backdrop-filter:blur(8px)}
+.dialog-head button,.dialog-controls button{background:#f3e1e8;color:#8f5670;border-color:#e2c0ce}
+.dialog-controls span{color:#95687a}
+.full-photo{background:#f0e7ea}
+.music-player{background:#fffafbf5;color:#5a414b;border-color:#e4c9d1;box-shadow:0 16px 55px #77516645}
+.music-head strong{color:#68434f}.music-head span{color:#a17485}
+.music-head button{background:#f2e2e8;color:#815265;border-color:#e5cbd4}.music-link{color:#976278}
+@media (hover:hover) and (pointer:fine){.photo:hover{box-shadow:0 22px 45px #76526765}}
+@media(max-width:760px){.rail a,.rail a.active{background:transparent;box-shadow:none}.rail a:after{border-color:#bb94a4}.rail a.active:after{background:#a46077;box-shadow:0 0 9px #c18ca278}.album .photo{box-shadow:0 12px 32px #76526735}.hero:before{background-position:center,center 40%}}
+/* Photographic backgrounds, with selective white gradients rather than blurred photos. */
+.hero{background:linear-gradient(115deg,#f8eff1,#fff 60%,#e6eff4)}
+.hero:before{background-image:linear-gradient(90deg,rgba(255,250,250,.84) 0%,rgba(255,251,252,.58) 44%,rgba(255,251,253,.21) 100%),url('fotos/32.jpeg');background-size:cover,cover;background-position:center,center 42%;opacity:.92;filter:none;transform:none}
+.hero:after{background:linear-gradient(0deg,#fff 0%,#fff0 19%,#fff0 88%,#fff7 100%)}
+.hero-message h1,.hero-message .hero-line{ text-shadow:0 2px 12px #ffffffee,0 0 28px white}
+.hero-message .eyebrow{color:#7a4557;text-shadow:0 0 12px #fff}
+.love-clock{background:linear-gradient(145deg,#fffffff0,#fff9fbdb);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.scene{isolation:isolate}
+.scene:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(90deg,#fff 0%,#fffffff2 27%,#ffffffbb 47%,#ffffff36 79%,#ffffff15 100%),var(--scene-image);background-size:cover,auto 100%;background-repeat:no-repeat;background-position:center,right center;opacity:.92;mask-image:linear-gradient(0deg,transparent 0%,black 12%,black 89%,transparent 100%);-webkit-mask-image:linear-gradient(0deg,transparent 0%,black 12%,black 89%,transparent 100%)}
+.chapter:nth-child(even) .scene:before{background-image:linear-gradient(270deg,#fff 0%,#fffffff2 27%,#ffffffbb 47%,#ffffff36 79%,#ffffff15 100%),var(--scene-image);background-position:center,left center}
+.chapter-copy h2,.chapter-copy p:not(.eyebrow){text-shadow:0 1px 10px #fff,0 0 22px #fff}
+.chapter-copy{padding:12px 0}
+.chapter:nth-child(even) .chapter-copy{padding-left:1vw}
+.finale{background:linear-gradient(130deg,#fff,#f4e8ec)}
+.finale:before{background-image:linear-gradient(90deg,#fff9,#fff8),url('fotos/32.jpeg');background-size:cover,cover;background-position:center,center 48%;opacity:.96;filter:none}
+.finale>div{background:#fff9;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);padding:30px 36px;border-radius:26px;border:1px solid #fff9;box-shadow:0 16px 48px #8c607326}
+.finale h2,.finale p,.finale .eyebrow{text-shadow:0 1px 9px #fff}
+.finale .prototype{color:#66414d;text-shadow:0 0 12px white}
+/* One card at a time, dropping into the three-dimensional fan. */
+.album.await-deal .photo{opacity:0;pointer-events:none}
+.album.dealing .photo.dealt{animation:card-deal 860ms cubic-bezier(.20,.62,.29,1) both;animation-delay:var(--deal-delay,0ms);transition:none;will-change:transform,opacity}
+@keyframes card-deal{
+ 0%{opacity:0;transform:translate(-50%,-50%) translate3d(calc(var(--x)*1% + 20%),-190%,160px) rotateZ(calc(var(--r)*1deg + 24deg)) rotateX(22deg) rotateY(-22deg) scale(.68)}
+ 18%{opacity:1}
+ 68%{opacity:1;transform:translate(-50%,-50%) translate3d(calc(var(--x)*1%),calc(var(--y)*1% + 8%),calc(var(--z)*1px + 24px)) rotateZ(calc(var(--r)*1deg - 4deg)) rotateY(calc(var(--ry)*1deg)) scale(calc(var(--s) * 1.035))}
+ 86%{transform:translate(-50%,-50%) translate3d(calc(var(--x)*1%),calc(var(--y)*1% - 3%),calc(var(--z)*1px)) rotateZ(calc(var(--r)*1deg + 1deg)) rotateY(calc(var(--ry)*1deg)) scale(var(--s))}
+ 100%{opacity:1;transform:translate(-50%,-50%) translate3d(calc(var(--x)*1%),calc(var(--y)*1%),calc(var(--z)*1px)) rotateZ(calc(var(--r)*1deg)) rotateY(calc(var(--ry)*1deg)) scale(var(--s))}
+}
+@media(max-width:760px){
+.hero:before{background-image:linear-gradient(180deg,#ffffffd9 0%,#ffffff9c 28%,#ffffff5c 65%,#ffffff0d 100%),url('fotos/32.jpeg');background-position:center,center 43%}
+.hero:after{background:linear-gradient(0deg,#fff 0%,#fff0 15%)}
+.scene:before,.chapter:nth-child(even) .scene:before{background-image:linear-gradient(180deg,#fffffff5 0%,#ffffffe3 27%,#ffffffad 48%,#ffffff42 77%,#fff3 95%),var(--scene-image);background-size:cover,cover;background-position:center,center 48%;opacity:.88}
+.chapter-copy,.chapter:nth-child(even) .chapter-copy{padding:0}
+.finale:before{background-image:linear-gradient(180deg,#ffffff7d,#ffffff6b),url('fotos/32.jpeg');background-position:center,center 48%}
+.finale>div{padding:24px 15px}
+.finale h2{font-size:clamp(40px,10vw,62px)}
+}
+@media(prefers-reduced-motion:reduce){.album.await-deal .photo{opacity:1;pointer-events:auto}.album.dealing .photo.dealt{animation:none!important}}
+/* Personal narrative and typography, with ample reading room on phones. */
+.hero-message h1{font-size:clamp(60px,8.3vw,119px);line-height:.98}
+.couple-names{display:block;font-size:.65em;letter-spacing:-.055em;line-height:1.12;margin-top:9px;color:#9c5a71;font-style:italic}
+.brand{white-space:nowrap;font-size:20px}
+.story-prelude{position:relative;isolation:isolate;padding:clamp(82px,10vw,142px) max(7vw,env(safe-area-inset-right)) clamp(70px,9vw,130px) max(7vw,env(safe-area-inset-left));background:linear-gradient(155deg,#fff 0%,#f9f0f2 52%,#fff 100%)}
+.story-family{background:linear-gradient(155deg,#fff 0%,#f1f5f1 55%,#fff 100%)}
+.story-choice{background:linear-gradient(155deg,#fff 0%,#edf3f9 55%,#fff 100%)}
+.story-barretos{background:linear-gradient(155deg,#fff 0%,#f8f3e9 52%,#fff 100%)}
+.story-memory-photo{margin:20px 0 0;width:min(100%,290px);padding:9px 9px 12px;background:#fff;box-shadow:0 10px 30px #583d3920;border-radius:8px}
+.story-memory-photo img{display:block;width:100%;height:auto;border-radius:4px}
+.story-memory-photo figcaption{padding:10px 4px 0;color:#795766;font:italic 14px/1.4 Georgia;text-align:center}
+.story-september{background:linear-gradient(155deg,#fff 0%,#f2efF6 52%,#fff 100%)}
+.story-intro{max-width:1080px;margin:auto;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:24px clamp(36px,7vw,100px);align-items:start}
+.story-heading{position:sticky;top:115px}
+.story-heading .eyebrow{color:#a0687b;margin:0 0 18px}
+.story-heading h2{font-weight:400;font-size:clamp(48px,6.2vw,88px);letter-spacing:-.065em;line-height:1.02;color:#503741;margin:0 0 24px}
+.story-heading h2 em{font-weight:400;color:#ad6b80}
+.story-heading>p:last-child{color:#7a5866;font-style:italic;font-size:20px;line-height:1.55;margin:0;max-width:380px}
+.story-timeline{list-style:none;margin:0;padding:3px 0 0 25px;border-left:1px solid #d5adbb;display:grid;gap:32px}
+.story-timeline li{position:relative}
+.story-timeline li:before{content:'';position:absolute;top:9px;left:-31px;width:10px;height:10px;border-radius:50%;background:#b47a92;border:2px solid #fff;box-shadow:0 0 0 1px #c995aa}
+.story-period{font:12px/1.45 Arial,sans-serif;color:#9e637b;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+.story-timeline h3{font:400 clamp(24px,3vw,34px)/1.1 Georgia;color:#5f3b4b;letter-spacing:-.02em;margin:0 0 11px}
+.story-timeline p{font:17px/1.65 Georgia;color:#6b515b;margin:0}
+.story-next{grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:10px;border:1px solid #d3acbc;background:#fff;color:#965870;border-radius:40px;padding:13px 22px;font:14px/1.4 Arial;min-height:44px}
+.story-next span{font-size:20px;line-height:1}
+@media(max-width:760px){.brand{font-size:clamp(15px,4.4vw,20px)}.hero-message h1{font-size:clamp(50px,14vw,72px)}.couple-names{font-size:.73em;margin-top:6px}.story-prelude{padding:76px max(32px,env(safe-area-inset-right)) 67px max(24px,env(safe-area-inset-left))}.story-intro{grid-template-columns:1fr;gap:28px}.story-heading{position:static}.story-heading .eyebrow{font-size:11px;margin-bottom:11px}.story-heading h2{font-size:clamp(42px,11vw,58px);margin-bottom:12px}.story-heading>p:last-child{font-size:17px;line-height:1.5}.story-timeline{padding-left:20px;gap:28px}.story-timeline li:before{left:-26px}.story-timeline h3{font-size:26px}.story-timeline p{font-size:16px;line-height:1.62}.story-next{grid-column:1}.hero-message .hero-line{font-size:16px}}
+@media(orientation:landscape) and (max-height:580px){.story-heading{position:static}.hero-message h1{font-size:clamp(48px,8vw,72px)}}
+.song-memory{margin:16px 0 0;border-left:2px solid #c38fa5;border-radius:0 12px 12px 0;background:#fff9;padding:13px 17px}
+.song-memory blockquote{margin:0 0 7px;color:#925b73;font:italic 21px/1.4 Georgia}
+.song-memory figcaption{font:12px/1.45 Arial;color:#96697d}
+.song-memory a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.song-memory{padding:12px 14px}.song-memory blockquote{font-size:18px}}
+.story-encounter{background:linear-gradient(155deg,#fff 0%,#eef6f5 51%,#fff 100%)}
+.story-encounter .story-timeline{border-color:#b7c9c7}
+.story-encounter .story-timeline li:before{background:#83a19f;box-shadow:0 0 0 1px #a9c0be}
+
+/* Contiguous editorial timeline, with photographs placed at each memory. */
+.story-prelude{padding:0 max(7vw,env(safe-area-inset-right)) 0 max(7vw,env(safe-area-inset-left));scroll-margin-top:68px}
+.story-intro{gap:0 clamp(36px,7vw,100px);align-items:start}
+.story-heading{margin:58px 0 0}
+.story-heading h2{font-size:clamp(42px,5.5vw,76px)}
+.story-prelude .story-timeline{padding:58px 0 40px 28px;border-left:1px solid #d5adbb;align-self:stretch;align-content:start;gap:36px}
+.story-timeline li:before{left:-34px}
+.story-encounter .story-timeline li:before{background:#b47a92;box-shadow:0 0 0 1px #c995aa}
+.timeline-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;align-items:start;max-width:100%}
+.timeline-photos.single{grid-template-columns:minmax(0,320px)}
+.timeline-photo{display:block;text-align:center;background:#fff;border:1px solid #eadde2;border-radius:9px;min-width:0;padding:7px 7px 0;box-shadow:0 8px 20px #6f4b5a19;overflow:hidden;cursor:zoom-in;color:#694b58;transition:transform .2s,box-shadow .2s;transform-origin:50% 65%}
+.timeline-photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 46%;border-radius:5px;background:#f8f3f5}
+.timeline-photo.landscape{grid-column:1/-1;max-width:100%}
+.timeline-photo.landscape img{aspect-ratio:16/9}
+.timeline-photo[data-memory="18"] img,.timeline-photo[data-memory="27"] img,.timeline-photo[data-memory="31"] img,.timeline-photo[data-memory="32"] img{object-fit:contain;background:#f9f6f6}
+.memory-caption{display:block;font:italic 13px/1.35 Georgia;padding:10px 3px 11px;color:#795766}
+.timeline-photo:hover{transform:translateY(-3px);box-shadow:0 12px 24px #6f4b5a2c}
+.timeline-photo:focus-visible{outline:2px solid #a46077;outline-offset:3px}
+.memories-arrived .timeline-photo{animation:memory-deal .74s cubic-bezier(.2,.7,.25,1) both;animation-delay:var(--memory-delay,0ms)}
+@keyframes memory-deal{0%{opacity:0;transform:translateY(-78px) rotate(var(--memory-tilt,8deg)) scale(.88)}65%{opacity:1;transform:translateY(6px) rotate(-1deg) scale(1.01)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.memories-arrived .timeline-photo{animation:none}.timeline-photo{transition:none}}
+@media(max-width:760px){
+ .story-prelude{padding:0 max(26px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+ .story-intro{display:block;border-left:1px solid #d5adbb;padding:36px 0 30px 20px}
+ .story-heading{margin:0 0 28px}
+ .story-prelude .story-timeline{border:0;padding:0;gap:28px}
+ .story-timeline li:before{left:-26px}
+ .timeline-photos{gap:8px;margin-top:16px}
+ .timeline-photo{padding:5px 5px 0}
+ .memory-caption{font-size:12px;padding:8px 2px 9px}
+}
+</style></head><body>
+<div class="progress" id="progress"></div><header><a class="brand" href="#inicio" aria-label="Voltar ao início">entre nós, <span>Duda e Lê.</span></a><div class="status" id="chapterStatus">Uma história de amor</div><button class="sound" id="sound" type="button" aria-expanded="false" aria-controls="musicPlayer"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="soundText">Ouvir Iris</span></button></header>
+<aside class="music-player" id="musicPlayer" aria-label="Trilha sonora" hidden>
+  <div class="music-head"><div><strong>Iris</strong><span>Goo Goo Dolls</span></div><button type="button" id="closeMusic" aria-label="Fechar e parar a música">×</button></div>
+  <div class="music-video" id="musicVideo"></div>
+  <a class="music-link" href="https://www.youtube.com/watch?v=NdYWuo9OFAw" target="_blank" rel="noopener noreferrer">Ouvir no YouTube</a>
+</aside>
+<nav class="rail" id="rail" aria-label="Capítulos"></nav>
+<main><section class="hero" id="inicio" data-title="Uma história de amor"><div class="hero-inner"><div class="hero-message"><p class="eyebrow">Uma história de amor</p><h1>Entre <em>nós,</em><span class="couple-names">Duda e Lê.</span></h1><p class="hero-line">Há encontros que mudam para sempre a forma de enxergar o mundo.</p></div><div class="love-clock" aria-label="Tempo desde o primeiro beijo de Duda e Lê"><div class="clock-date"><span aria-hidden="true">♡</span> Desde o primeiro beijo, em 15/02/2026</div><div class="days-total"><span id="loveDays">—</span><span class="days-label">dias juntos</span></div><div class="clock-units" aria-label="Tempo juntos em anos, meses e dias"><div><strong id="loveYears">—</strong><span>anos</span></div><div><strong id="loveMonths">—</strong><span>meses</span></div><div><strong id="loveRemainder">—</strong><span>dias</span></div></div><div class="anniversary"><div class="anniversary-top"><span id="anniversaryTitle">Próximo aniversário do primeiro beijo</span><strong id="anniversaryDays">—</strong></div><div class="anniversary-progress" role="progressbar" aria-label="Progresso até o aniversário" aria-valuemin="0" aria-valuemax="100" id="anniversaryProgress"><div id="anniversaryBar"></div></div><div class="anniversary-bottom"><span id="anniversaryDate">15 de fevereiro</span><span id="anniversaryFraction">—</span></div></div></div><a class="start" href="#como-comecou">Conhecer a história <span aria-hidden="true">♡</span></a></div><div class="scroll-hint">Deslize para explorar</div></section>
+<section class="story-prelude" id="como-comecou" data-title="Era uma vez...">
+  <div class="story-intro">
+    <div class="story-heading"><p class="eyebrow">O início de tudo</p><h2>Era uma <em>vez...</em></h2><p>A história de Duda e Lê começou muito antes que os dois se encontrassem pessoalmente.</p></div>
+    <ol class="story-timeline">
+      <li><div class="story-period">Final de 2025</div><h3>Quando a vida os aproximou</h3><p>2025 não foi um ano fácil para Duda nem para Lê. Mas, quando o ano se aproximava do fim, as primas de Lê tiveram a ideia de apresentá-los. Elas incentivaram Eduarda a conhecê-lo, e ela passou a segui-lo no Instagram. Nenhum dos dois imaginava que aquele simples gesto seria o início de uma história tão especial.</p></li>
+      <li><div class="story-period">Janeiro de 2026</div><h3>Antes mesmo do primeiro encontro</h3><p>Leandro iniciou uma conversa com Eduarda pelo Instagram. Ao longo de janeiro de 2026, as mensagens pelas redes sociais se tornaram cada vez mais frequentes. Aos poucos, os dois foram se conhecendo de verdade. Uma das músicas que marcou aquelas primeiras conversas foi <em>Pra Sempre Com Você</em>, de Jorge &amp; Mateus. Mesmo antes de se encontrarem pessoalmente, Duda e Lê já falavam sobre casamento, sobre construir uma vida juntos e sobre o futuro que sonhavam viver.</p><figure class="song-memory"><blockquote>“A gente se conheceu há pouco tempo”</blockquote><figcaption><a href="https://www.jorgeemateus.com.br/videos/jorge-mateus-pra-sempre-com-voce-como-sempre-feito-nunca-video-oficial/" target="_blank" rel="noopener noreferrer">Pra Sempre Com Você — Jorge &amp; Mateus</a></figcaption></figure></li>
+      <li><div class="story-period">Fevereiro de 2026</div><h3>Finalmente, frente a frente</h3><p>Durante o Carnaval de 2026, Lê foi até Fátima Paulista, em Turmalina, no interior de São Paulo, para finalmente conhecer Duda. O que havia começado por uma tela ganhou vida. E foi no dia 15 de fevereiro que os dois começaram a escrever, juntos, a sua história de amor.</p></li>
+    </ol>
+
+  </div>
+</section>
+<section class="story-prelude story-encounter" id="primeiro-encontro" data-title="O primeiro encontro">
+  <div class="story-intro">
+    <div class="story-heading"><p class="eyebrow">15 de fevereiro de 2026</p><h2>Quando os sonhos<br><em>se encontraram.</em></h2><p>O que antes era uma possibilidade começou a se transformar em uma história real.</p></div>
+    <ol class="story-timeline">
+      <li><div class="story-period">O primeiro beijo</div><h3>De uma conversa a um sentimento</h3><p>Em Fátima Paulista, no dia 15 de fevereiro, Duda e Lê se encontraram pessoalmente e deram o primeiro beijo. Foi a partir daquele momento que começaram a se gostar de verdade. As conversas que antecederam a viagem já revelavam sonhos parecidos, e o encontro confirmou que havia grandes chances de construírem algo bonito. Os dois desejavam casar, ter filhos e formar uma família.</p><div class="timeline-photos single" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="1" aria-label="Ampliar: A primeira foto de Duda e Lê"><img src="fotos/01.jpeg" alt="A primeira foto de Duda e Lê" loading="lazy" decoding="async"><span class="memory-caption">A primeira foto de Duda e Lê</span></button></div></li>
+      <li><div class="story-period">Uma descoberta especial</div><h3>Um jeito de amar que surpreendeu</h3><p>Leandro ficou encantado com o jeito carinhoso e meigo de Eduarda, com seus objetivos de vida, sua fé católica e o desejo de ser mãe e construir uma família abençoada. O carinho dela pelos pais, pela irmã e pelos demais familiares, a participação frequente nas missas e a ligação da família com a Igreja refletiam valores que Lê sempre sonhara encontrar em alguém. Ele também gostou muito do lugar e de tudo que pôde conhecer durante aquela viagem. Para Eduarda, a sintonia também foi especial: os objetivos e os sonhos dos dois pareciam seguir na mesma direção.</p></li>
+      <li><div class="story-period">A primeira aventura</div><h3>O jet ski e o primeiro perrengue</h3><p>Nem tudo nessa primeira viagem foi romantismo. Na primeira voltinha de jet ski que os dois deram juntos, Lê acabou derrubando Duda no rio. Os dois tiveram que nadar, e Duda ainda ajudou Lê a tirar o jet ski. Depois, correram atrás do dono da embarcação, caminhando por um chão tão quente que os pés dela ficaram vermelhinhos e os dois temeram que surgissem bolhas. O primeiro perrengue já fazia parte da história — uma aventura divertida de recordar e um começo nada convencional para o casal.</p></li>
+    </ol>
+
+  </div>
+</section>
+<section class="story-prelude story-family" id="duas-familias" data-title="Duas famílias, uma história">
+  <div class="story-intro">
+    <div class="story-heading"><p class="eyebrow">Março a maio de 2026</p><h2>Dois lares,<br><em>um mesmo caminho.</em></h2><p>O amor foi encontrando espaço na rotina dos dois e, pouco a pouco, também em suas famílias.</p></div>
+    <ol class="story-timeline">
+      <li><div class="story-period">Março de 2026</div><h3>O segundo passo foi dela</h3><p>Se o primeiro passo havia sido de Lê, que viajou ao interior para conhecê-la, o segundo foi de Duda. No início de março, ela foi a Santo André, onde Leandro morava, e passou uma semana na casa dele. Ela conheceu de perto a rotina dele e seu trabalho na Scania. Entre jantares, passeios e uma visita ao Parque Ibirapuera com uma amiga de Duda, o relacionamento foi se aprofundando. Ainda em fevereiro, no interior, ela já havia conhecido o pai, a mãe, o irmão e a cunhada de Lê. Em Santo André, teve a oportunidade de conhecer outros familiares dele. Leandro, por sua vez, ainda não havia conhecido a família dela.</p><div class="timeline-photos" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="2" aria-label="Ampliar: Um jantar juntos"><img src="fotos/02.jpeg" alt="Um jantar juntos" loading="lazy" decoding="async"><span class="memory-caption">Um jantar juntos</span></button><button class="timeline-photo" type="button" data-memory="3" aria-label="Ampliar: Conhecendo a Scania"><img src="fotos/03.jpeg" alt="Conhecendo a Scania" loading="lazy" decoding="async"><span class="memory-caption">Conhecendo a Scania</span></button><button class="timeline-photo" type="button" data-memory="6" aria-label="Ampliar: Um passeio entre árvores"><img src="fotos/06.jpeg" alt="Um passeio entre árvores" loading="lazy" decoding="async"><span class="memory-caption">Um passeio entre árvores</span></button></div></li>
+      <li><div class="story-period">Março de 2026</div><h3>De volta à igreja, de mãos dadas</h3><p>Foi também durante aquela primeira semana em Santo André que Eduarda levou Leandro à missa do Padre Marcelo Rossi. Fazia muito tempo que ele não frequentava a missa, e a presença de Duda, com sua fé católica tão presente no dia a dia, incentivou-o a se reaproximar da Igreja. Aquele gesto deu início a uma redescoberta da vida cristã para Leandro, e a fé passou a fazer parte do caminho que os dois começavam a trilhar juntos.</p></li>
+      <li><div class="story-period">Março de 2026</div><h3>Um passeio com uma missão secreta</h3><p>Quando combinaram uma viagem à praia, Bruna, irmã de Eduarda, e Jefinho, seu namorado, também vieram. O passeio era uma ótima desculpa para conhecer o litoral, mas havia uma missão especial: conhecer Leandro e descobrir se ele era um bom partido para Duda. Mais tarde, ela confirmou que o pai também havia incentivado a visita. Bruna e Jefinho conheceram Lê e sua família, e o resultado foi o melhor possível: ele passou no teste!</p><div class="timeline-photos" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="4" aria-label="Ampliar: Um olhar à beira-mar"><img src="fotos/04.jpeg" alt="Um olhar à beira-mar" loading="lazy" decoding="async"><span class="memory-caption">Um olhar à beira-mar</span></button><button class="timeline-photo" type="button" data-memory="5" aria-label="Ampliar: De mãos dadas na praia"><img src="fotos/05.jpeg" alt="De mãos dadas na praia" loading="lazy" decoding="async"><span class="memory-caption">De mãos dadas na praia</span></button><button class="timeline-photo" type="button" data-memory="9" aria-label="Ampliar: Um dia de sol"><img src="fotos/09.jpeg" alt="Um dia de sol" loading="lazy" decoding="async"><span class="memory-caption">Um dia de sol</span></button></div></li>
+      <li><div class="story-period">Abril de 2026</div><h3>Uma família que virou acolhimento</h3><p>Em abril, Lê retornou a Fátima Paulista para conhecer a família de Duda. Tímido e com receio de incomodar, preferiu passar a primeira noite na casa de seu tio, em Populina. A ocasião era ainda mais especial: o batizado do sobrinho e afilhado de Eduarda, celebrado no mesmo dia da comemoração de seu aniversário, que é em 19 de abril. Leandro pôde conhecer os pais e os demais familiares dela, conversar com todos e descobrir uma família muito unida, que o recebeu com carinho.</p></li>
+      <li><div class="story-period">19 de abril de 2026</div><h3>O primeiro anel de uma princesa</h3><p>De presente de aniversário, Leandro escolheu um anel da Pandora para Eduarda. Ele enxergava nela uma princesa dos contos de fadas, com a pele clara, a beleza delicada que o fazia lembrar da Branca de Neve, o jeito meigo, a voz mansa, a serenidade e a maneira respeitosa e compreensiva de tratar as pessoas. Para Lê, era como se tantas das qualidades que ele sonhara encontrar estivessem reunidas em Duda. Aquele primeiro anel era uma forma de homenagear a princesa que ela era aos olhos dele.</p><div class="timeline-photos single" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="8" aria-label="Ampliar: Celebrando o aniversário de Duda"><img src="fotos/08.jpeg" alt="Celebrando o aniversário de Duda" loading="lazy" decoding="async"><span class="memory-caption">Celebrando o aniversário de Duda</span></button></div></li>
+      <li><div class="story-period">Abril e maio de 2026</div><h3>A distância nunca foi um impedimento</h3><p>Na visita seguinte ao interior, Lê já se hospedou na casa de Duda e começou a se sentir em casa. Em maio, as visitas se consolidaram como parte da vida dos dois. A cada quinze dias, um dos dois fazia as malas: ora era Duda que viajava para Santo André, ora era Lê que seguia para Fátima Paulista. Cada um fazia a viagem aproximadamente uma vez por mês, dividindo a saudade, o esforço e a alegria de estar junto. Aos poucos, dois endereços começaram a ter o mesmo significado de lar.</p><div class="timeline-photos" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="7" aria-label="Ampliar: Uma noite de festa"><img src="fotos/07.jpeg" alt="Uma noite de festa" loading="lazy" decoding="async"><span class="memory-caption">Uma noite de festa</span></button><button class="timeline-photo landscape" type="button" data-memory="10" aria-label="Ampliar: Uma sessão de cinema"><img src="fotos/10.jpeg" alt="Uma sessão de cinema" loading="lazy" decoding="async"><span class="memory-caption">Uma sessão de cinema</span></button><button class="timeline-photo" type="button" data-memory="11" aria-label="Ampliar: Um passeio de barco"><img src="fotos/11.jpeg" alt="Um passeio de barco" loading="lazy" decoding="async"><span class="memory-caption">Um passeio de barco</span></button><button class="timeline-photo" type="button" data-memory="12" aria-label="Ampliar: Sol e água no interior"><img src="fotos/12.jpeg" alt="Sol e água no interior" loading="lazy" decoding="async"><span class="memory-caption">Sol e água no interior</span></button></div></li>
+    </ol>
+
+  </div>
+</section>
+<section class="story-prelude story-choice" id="a-escolha" data-title="A escolha de amar">
+  <div class="story-intro">
+    <div class="story-heading"><p class="eyebrow">Maio a agosto de 2026</p><h2>A saudade<br><em>virou certeza.</em></h2><p>Entre partidas e reencontros, os dois perceberam que queriam muito mais do que viver bons momentos.</p></div>
+    <ol class="story-timeline">
+      <li><div class="story-period">Maio e junho de 2026</div><h3>Dezessete dias do outro lado do oceano</h3><p>Em maio, Leandro recebeu a notícia de que precisaria viajar à Bélgica em junho. Foram dez dias a trabalho e outros sete viajando de férias, somando dezessete dias longe de Eduarda. Até então, os dois estavam se conhecendo e ficando, sem terem oficializado o namoro, mas o carinho entre eles já era enorme. Durante a viagem, a distância fez os dois sentirem muita saudade um do outro.</p></li>
+      <li><div class="story-period">Junho de 2026</div><h3>Um buquê e um sinal de Deus</h3><p>Enquanto Leandro estava na Bélgica, Eduarda foi ao casamento de sua amiga Rafaela com Léo, no interior de São Paulo. Em meio à alegria de celebrar a união dos amigos, aconteceu algo que ganharia um significado muito especial na história de Duda e Lê: foi Eduarda quem pegou o buquê da noiva. Mesmo antes de oficializarem o namoro, os dois já compartilhavam o sonho de casar e construir uma família. Ao recordarem aquele momento, enxergaram nele um sinal de Deus, como se Ele já estivesse preparando a união dos dois e anunciando a realização de um sonho: viver um amor abençoado, construir um lar e ser felizes juntos por toda a vida.</p></li>
+      <li><div class="story-period">Junho e julho de 2026</div><h3>O reencontro e a certeza do sentimento</h3><p>Quando Lê voltou, o reencontro foi a oportunidade de matar toda aquela saudade. Os dois perceberam o quanto estavam se gostando. Julho chegou, e Duda e Lê continuaram compartilhando momentos, mantendo a rotina de alternar as visitas entre Santo André e Fátima Paulista. A cada encontro, o sentimento se fortalecia. Leandro começou a refletir sobre o que sentia e sobre dar um novo passo, afinal, os dois ainda não haviam oficializado o namoro. Durante julho e agosto, ambos aprofundaram suas conversas, procurando entender melhor os desejos, os valores e as expectativas que tinham para uma vida a dois.</p><div class="timeline-photos" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="13" aria-label="Ampliar: Um beijo à beira-mar"><img src="fotos/13.jpeg" alt="Um beijo à beira-mar" loading="lazy" decoding="async"><span class="memory-caption">Um beijo à beira-mar</span></button><button class="timeline-photo" type="button" data-memory="14" aria-label="Ampliar: Um sorriso em julho"><img src="fotos/14.jpeg" alt="Um sorriso em julho" loading="lazy" decoding="async"><span class="memory-caption">Um sorriso em julho</span></button><button class="timeline-photo" type="button" data-memory="15" aria-label="Ampliar: Uma noite juntos"><img src="fotos/15.jpeg" alt="Uma noite juntos" loading="lazy" decoding="async"><span class="memory-caption">Uma noite juntos</span></button><button class="timeline-photo" type="button" data-memory="16" aria-label="Ampliar: Carinho nos pequenos momentos"><img src="fotos/16.jpeg" alt="Carinho nos pequenos momentos" loading="lazy" decoding="async"><span class="memory-caption">Carinho nos pequenos momentos</span></button></div></li>
+    </ol>
+
+  </div>
+</section>
+<section class="story-prelude story-barretos" id="barretos-e-fe" data-title="Barretos e a certeza do coração">
+  <div class="story-intro">
+    <div class="story-heading"><p class="eyebrow">Agosto de 2026 · antes do pedido</p><h2>Uma rosa,<br><em>uma oração<br>e uma certeza.</em></h2><p>Um feriado entre amigos trouxe lembranças inesquecíveis e antecedeu um dos passos mais importantes da história de Duda e Lê.</p></div>
+    <ol class="story-timeline">
+      <li><div class="story-period">Feriado de aniversário de São Bernardo do Campo</div><h3>Um fim de semana no interior</h3><p>Leandro, Gabriel, Renê e Maurício combinaram aproveitar o feriado prolongado para viajar pelo interior de São Paulo, pela região de Jales, hospedando-se em Catanduva e aproveitando a Festa do Peão de Barretos. Duda também participou da viagem, ao lado de sua amiga Bruna. Foram dias de muita diversão, passeios de jet ski, risadas e histórias para contar. O casal viveu momentos incríveis entre amigos, e a alegria de compartilhar aquelas experiências fez o feriado ficar ainda mais especial.</p></li>
+      <li><div class="story-period">Festa do Peão de Barretos</div><h3>A primeira rosa e o beijo de peão e peoa</h3><p>Foi em Barretos que Leandro comprou a primeira rosa de presente para Eduarda, deixando-a muito feliz. Naquela festa, vestidos de peão e peoa, os dois também registraram uma de suas fotos mais emblemáticas: Lê segurou Duda nos braços, inclinou-a e a beijou. Em meio às luzes da festa, aquele instante se tornou uma das lembranças mais bonitas do casal.</p><div class="timeline-photos" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="17" aria-label="Ampliar: De peão e peoa em Barretos"><img src="fotos/17.jpeg" alt="De peão e peoa em Barretos" loading="lazy" decoding="async"><span class="memory-caption">De peão e peoa em Barretos</span></button><button class="timeline-photo" type="button" data-memory="18" aria-label="Ampliar: O beijo em Barretos"><img src="fotos/18.jpeg" alt="O beijo em Barretos" loading="lazy" decoding="async"><span class="memory-caption">O beijo em Barretos</span></button></div><div class="timeline-photos" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="19" aria-label="Ampliar: Uma parada no Marco Zero"><img src="fotos/19.jpeg" alt="Uma parada no Marco Zero" loading="lazy" decoding="async"><span class="memory-caption">Uma parada no Marco Zero</span></button><button class="timeline-photo" type="button" data-memory="20" aria-label="Ampliar: Aventura de jet ski"><img src="fotos/20.jpeg" alt="Aventura de jet ski" loading="lazy" decoding="async"><span class="memory-caption">Aventura de jet ski</span></button><button class="timeline-photo" type="button" data-memory="21" aria-label="Ampliar: Sorrisos na cachoeira"><img src="fotos/21.jpeg" alt="Sorrisos na cachoeira" loading="lazy" decoding="async"><span class="memory-caption">Sorrisos na cachoeira</span></button></div></li>
+      <li><div class="story-period">Depois do feriado</div><h3>Uma oração e a resposta que ele esperava</h3><p>De volta à rotina, Duda e Lê continuaram se encontrando e abrindo o coração um para o outro. Leandro percebeu a intensidade do que sentia por ela. Em oração, pediu a Deus que, se aquele relacionamento fosse de fato abençoado por Ele, recebesse uma luz e, de um dia para o outro, sentisse aquela certeza no coração: a de que desejava casar com Eduarda, construir uma família e realizar todos aqueles sonhos ao lado dela. Para Leandro, a confirmação veio de Deus. O amor que já existia tornou-se ainda mais forte, e ele sentiu, de maneira muito clara, que era aquela a vida que queria construir. Eduarda também começou a sentir essa mesma certeza.</p></li>
+      <li><div class="story-period">O próximo passo</div><h3>Quando o coração decidiu</h3><p>Com o coração em paz e a convicção de que queria assumir um compromisso sério, Leandro começou a planejar o pedido de namoro. Foi depois daquela viagem e da confirmação que sentiu em sua fé que ele decidiu procurar as alianças e preparar uma surpresa para Duda, marcada para 29 de agosto de 2026.</p></li>
+    </ol>
+
+  </div>
+</section>
+<section class="story-prelude" id="pedido-de-namoro" data-title="O pedido de namoro">
+  <div class="story-intro">
+    <div class="story-heading"><p class="eyebrow">29 de agosto de 2026</p><h2>Uma princesa,<br><em>um sim e cinquenta<br>eu te amo.</em></h2><p>O primeiro anel foi um presente. O segundo guardava a promessa de uma história construída a dois.</p></div>
+    <ol class="story-timeline">
+      <li><div class="story-period">Agosto de 2026</div><h3>Uma surpresa guardada em segredo</h3><p>Leandro costumava dizer que não gostava de usar alianças. Eduarda, embora gostasse da ideia, respeitava a opinião dele e não esperava receber uma no pedido de namoro. Mas Lê tinha outros planos: adorava surpreendê-la e, cerca de uma semana antes do grande dia, procurou Bruna, irmã de Duda, para descobrir discretamente o tamanho do dedo dela e entender de quais modelos ela gostaria. Com a ajuda de Bruna, confirmou que uma aliança seria realmente especial para Eduarda.</p></li>
+      <li><div class="story-period">Os preparativos</div><h3>Uma aliança digna de um conto de fadas</h3><p>Depois de pesquisar, Leandro foi à Vivara, em um shopping de São Bernardo do Campo, e escolheu a aliança acompanhada de um anel solitário. Assim como o primeiro anel que havia dado a Duda no aniversário dela, aqueles anéis tinham um significado especial: eram destinados à princesa que ele via nela. Enquanto Eduarda imaginava que o pedido viria sem aliança, Lê preparava exatamente a surpresa que ela não esperava.</p></li>
+      <li><div class="story-period">29 de agosto de 2026</div><h3>O dia do sim e do primeiro eu te amo</h3><p>Naquela manhã, Leandro entregou a aliança e o solitário a Eduarda e fez o pedido de namoro. Foi um momento de muita felicidade para os dois, marcado também pela primeira declaração de amor de Lê: ele disse a ela que a amava. A partir daquele dia, o namoro tornou-se oficial, e os sonhos de casar, ter filhos, conquistar a própria casa e formar uma família ganharam um novo significado. Duda e Lê não apenas imaginavam um futuro juntos: haviam escolhido começar a construí-lo.</p><div class="timeline-photos single" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="22" aria-label="Ampliar: As alianças, uma nova fase"><img src="fotos/22.jpeg" alt="As alianças, uma nova fase" loading="lazy" decoding="async"><span class="memory-caption">As alianças, uma nova fase</span></button></div></li>
+      <li><div class="story-period">Daquele dia em diante</div><h3>Cinquenta eu te amo por dia</h3><p>Desde aquela primeira declaração, os dois passaram a dizer que se amavam tantas vezes ao dia que os cinquenta “eu te amo” por dia viraram uma brincadeira carinhosa e parte da história deles. A música preferida de Eduarda, <em>Eu Te Seguro</em>, do cantor Panda, expressava justamente esse carinho e a vontade de transmitir segurança a quem se ama. Leandro também foi aprendendo a cantá-la, e os dois passaram a cantá-la juntos, compartilhando mais uma canção que traduzia um pedacinho do amor que estavam vivendo.</p><figure class="song-memory"><figcaption><a href="https://www.youtube.com/watch?v=kI6ywewtYkc" target="_blank" rel="noopener noreferrer">Eu Te Seguro — Panda · ouvir a música</a></figcaption></figure><div class="timeline-photos" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="23" aria-label="Ampliar: Um passeio junto ao mar"><img src="fotos/23.jpeg" alt="Um passeio junto ao mar" loading="lazy" decoding="async"><span class="memory-caption">Um passeio junto ao mar</span></button><button class="timeline-photo" type="button" data-memory="24" aria-label="Ampliar: Parceiros de treino"><img src="fotos/24.jpeg" alt="Parceiros de treino" loading="lazy" decoding="async"><span class="memory-caption">Parceiros de treino</span></button></div></li>
+    </ol>
+
+  </div>
+</section>
+<section class="story-prelude story-september" id="setembro" data-title="O amor também é acolher">
+  <div class="story-intro">
+    <div class="story-heading"><p class="eyebrow">Setembro de 2026</p><h2>Quando amar<br><em>é também acolher.</em></h2><p>É nos dias mais difíceis que a presença, o respeito e o cuidado ganham um significado ainda mais profundo.</p></div>
+    <ol class="story-timeline">
+      <li><div class="story-period">Os planos de uma viagem</div><h3>O sonho de conhecer Paris juntos</h3><p>Pouco depois de oficializarem o namoro, Duda e Lê começaram a planejar uma nova experiência. Leandro viajaria à Europa com sua família em outubro, desta vez de férias, durante vinte dias. Um de seus grandes sonhos era levar Eduarda a Paris. Ele a incentivou a verificar a possibilidade de viajar com eles, mesmo estando em um trabalho novo. Os dois conseguiram organizar as datas e compraram a passagem dela. O sonho estava mais perto de se tornar realidade, mas setembro ainda reservaria um desafio que nenhum dos dois esperava.</p></li>
+      <li><div class="story-period">Um mês de despedida</div><h3>A saudade de quem sempre será amado</h3><p>Em setembro, a avó de Eduarda, já bastante idosa, adoeceu e precisou ser internada. Infelizmente, ela não resistiu à doença e faleceu, deixando uma saudade profunda em toda a família. Em meio à dor da perda, Duda atravessava uma das fases mais difíceis de sua vida, e a viagem tão sonhada deixou de ser uma prioridade. Leandro compreendeu que, naquele momento, o mais importante era ela e sua família.</p></li>
+      <li><div class="story-period">Estar presente</div><h3>O amor que oferece um lugar seguro</h3><p>Leandro não mediu esforços para acolher Eduarda. Viajou de madrugada até o interior, numa noite marcada pelo cansaço e pela falta de descanso, e levou familiares dela ao velório e permaneceu ao seu lado, oferecendo apoio e carinho. Ele fez questão de dizer que Duda não precisava viajar a Paris se preferisse ficar com sua família. A viagem dele com a família já estava organizada e ele não poderia cancelá-la, mas respeitaria a decisão dela. Para Lê, o amor também significava respeitar o luto de Eduarda, sem exigir que ela estivesse bem ou que deixasse de sentir saudade da avó.</p></li>
+      <li><div class="story-period">O apoio da família</div><h3>Uma decisão tomada com carinho</h3><p>Foi a própria família de Eduarda que a encorajou a viajar, desejando que ela pudesse ter alguns momentos de descanso e viver experiências que sempre sonhara. Duda decidiu seguir com os planos. Não para deixar para trás a lembrança de sua avó, mas para carregar esse amor consigo e permitir-se encontrar um pouco de conforto e alegria, mesmo em meio à saudade.</p></li>
+    </ol>
+
+  </div>
+</section>
+<section class="story-prelude story-choice" id="paris-e-reencontro" data-title="Sonhos, saudade e reencontros">
+  <div class="story-intro">
+    <div class="story-heading"><p class="eyebrow">Outubro a dezembro de 2026</p><h2>Do outro lado<br><em>do mundo, juntos.</em></h2><p>Entre sonhos realizados, despedidas e reencontros, Duda e Lê continuaram aprendendo a construir sua vida a dois.</p></div>
+    <ol class="story-timeline">
+      <li><div class="story-period">Início de outubro de 2026</div><h3>Quatro dias na cidade dos sonhos</h3><p>Eduarda embarcou para Paris com Leandro e a família dele. Durante quatro dias, eles puderam realizar sonhos juntos: conhecer a Torre Eiffel, viver a magia da Disneyland Paris e guardar fotografias de momentos que jamais esqueceriam. Para Duda, foram instantes de alegria e de alívio em um período marcado pela dor. Nenhuma viagem poderia apagar a perda de sua avó, mas aqueles dias permitiram que a saudade convivesse com novas lembranças felizes ao lado de quem ela amava.</p><div class="timeline-photos single" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="25" aria-label="Ampliar: Prontos para embarcar"><img src="fotos/25.jpeg" alt="Prontos para embarcar" loading="lazy" decoding="async"><span class="memory-caption">Prontos para embarcar</span></button></div><div class="timeline-photos" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="26" aria-label="Ampliar: Paris iluminada"><img src="fotos/26.jpeg" alt="Paris iluminada" loading="lazy" decoding="async"><span class="memory-caption">Paris iluminada</span></button><button class="timeline-photo" type="button" data-memory="27" aria-label="Ampliar: Um beijo em Paris"><img src="fotos/27.jpeg" alt="Um beijo em Paris" loading="lazy" decoding="async"><span class="memory-caption">Um beijo em Paris</span></button><button class="timeline-photo" type="button" data-memory="28" aria-label="Ampliar: Debaixo da Torre Eiffel"><img src="fotos/28.jpeg" alt="Debaixo da Torre Eiffel" loading="lazy" decoding="async"><span class="memory-caption">Debaixo da Torre Eiffel</span></button></div><div class="timeline-photos" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="29" aria-label="Ampliar: A magia da Disney"><img src="fotos/29.jpeg" alt="A magia da Disney" loading="lazy" decoding="async"><span class="memory-caption">A magia da Disney</span></button><button class="timeline-photo" type="button" data-memory="30" aria-label="Ampliar: Com Mickey"><img src="fotos/30.jpeg" alt="Com Mickey" loading="lazy" decoding="async"><span class="memory-caption">Com Mickey</span></button><button class="timeline-photo" type="button" data-memory="31" aria-label="Ampliar: Diante do castelo"><img src="fotos/31.jpeg" alt="Diante do castelo" loading="lazy" decoding="async"><span class="memory-caption">Diante do castelo</span></button><button class="timeline-photo" type="button" data-memory="32" aria-label="Ampliar: De mãos dadas na Disney"><img src="fotos/32.jpeg" alt="De mãos dadas na Disney" loading="lazy" decoding="async"><span class="memory-caption">De mãos dadas na Disney</span></button></div></li>
+      <li><div class="story-period">Outubro de 2026</div><h3>Mais uma despedida, mais uma saudade</h3><p>Depois dos quatro dias em Paris, Eduarda precisou retornar ao Brasil para trabalhar. Leandro e sua família seguiram viagem por outros países, completando vinte dias na Europa. Pela segunda vez naquele ano, os dois viveram a distância e a saudade. Agora, porém, já eram namorados. Leandro também sentiu ciúmes em alguns momentos, e o casal descobriu que amar envolve aprender a lidar com inseguranças, conversar com sinceridade e fortalecer a confiança mútua. Eles não precisavam ser perfeitos: precisavam continuar cuidando um do outro.</p></li>
+      <li><div class="story-period">Outubro e novembro de 2026</div><h3>De volta ao abraço que faz bem</h3><p>Quando Leandro voltou da Europa, Duda e Lê puderam finalmente matar a saudade. Compartilharam fotografias, lembranças da viagem, risadas e muitos momentos juntos. Lê voltou a visitar Eduarda no interior, e novembro foi um mês de reencontros e cumplicidade, em que os dois continuaram fortalecendo seu relacionamento e seus planos para o futuro.</p><div class="timeline-photos single" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="33" aria-label="Ampliar: Um instante de carinho"><img src="fotos/33.jpeg" alt="Um instante de carinho" loading="lazy" decoding="async"><span class="memory-caption">Um instante de carinho</span></button></div></li>
+      <li><div class="story-period">Final de novembro de 2026</div><h3>Um dia de fé e gratidão em Aparecida</h3><p>Ao final de novembro, Duda e Lê viajaram juntos a Aparecida do Norte. Passaram o dia dedicados a agradecer pelo ano que viveram, pelas bênçãos recebidas e por todos os momentos que os haviam aproximado. Diante de Nossa Senhora Aparecida, pediram sua intercessão e proteção para o relacionamento, para os sonhos do casal e para a família que desejavam construir. A visita teve um significado ainda mais bonito quando lembraram daquele primeiro passo de março, em que Eduarda incentivou Leandro a voltar à missa. Agora, os dois seguiam juntos, cultivando a fé e agradecendo a Deus pelo caminho percorrido.</p><div class="timeline-photos" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="34" aria-label="Ampliar: Um dia de fé em Aparecida"><img src="fotos/34.jpeg" alt="Um dia de fé em Aparecida" loading="lazy" decoding="async"><span class="memory-caption">Um dia de fé em Aparecida</span></button><button class="timeline-photo" type="button" data-memory="35" aria-label="Ampliar: Carinho e gratidão em Aparecida"><img src="fotos/35.jpeg" alt="Carinho e gratidão em Aparecida" loading="lazy" decoding="async"><span class="memory-caption">Carinho e gratidão em Aparecida</span></button></div></li>
+      <li><div class="story-period">Antes da visita de dezembro</div><h3>Quando duas famílias se tornaram amigas</h3><p>Embora Duda e Lê já tivessem convivido bastante com as famílias um do outro, seus pais ainda não haviam se conhecido pessoalmente. O primeiro encontro aconteceu em um passeio à praia, que reuniu os familiares dos dois. A sintonia foi tão natural que parecia que todos já se conheciam havia muito tempo. Conversaram, aproveitaram a companhia uns dos outros e criaram uma amizade que fez as duas famílias se sentirem ainda mais próximas.</p></li>
+      <li><div class="story-period">Dezembro de 2026</div><h3>Dois lares, uma família abençoada</h3><p>Em dezembro, os pais de Leandro viajaram com ele até Fátima Paulista para passar um fim de semana na casa de Eduarda. Eles adoraram conhecer o lugar, a família dela e compartilhar aqueles dias no interior. O carinho e a união entre todos trouxeram muita alegria ao casal. Para Duda e Lê, era mais um sinal de que Deus estava conduzindo aquela história: não apenas unindo dois corações, mas aproximando duas famílias que, com afeto, amizade e respeito, começavam a fazer parte da vida umas das outras.</p></li>
+      <li><div class="story-period">Dezembro de 2026</div><h3>A primeira árvore de Natal dos dois</h3><p>Em dezembro, na casa de Eduarda, os dois montaram juntos sua primeira árvore de Natal. Entre os enfeites, os preparativos e as fotografias para guardar a lembrança daquele momento, Duda e Lê começaram a criar suas próprias tradições. Agora, com o Natal se aproximando, esperam celebrar pela primeira vez essa data tão especial lado a lado, cercados de amor, fé e alegria.</p></li>
+      <li><div class="story-period">A virada de 2026 para 2027</div><h3>O primeiro Ano-Novo à beira-mar</h3><p>Para a virada do ano, o casal planeja uma noite inesquecível na praia, assistindo à queima de fogos juntos. Será a primeira vez que Eduarda verá os fogos de Réveillon à beira-mar. Os dois esperam receber 2027 de mãos dadas, agradecendo por tudo que viveram e desejando que o novo ano seja ainda mais abençoado.</p></li>
+    </ol>
+
+  </div>
+</section>
+<section class="story-prelude story-family" id="sonhos-2027" data-title="Os sonhos de 2027">
+  <div class="story-intro">
+    <div class="story-heading"><p class="eyebrow">O próximo capítulo · 2027</p><h2>Era uma vez...<br><em>e a história só<br>está começando.</em></h2><p>O novo ano traz o desejo de transformar os sonhos de Duda e Lê em uma vida compartilhada, guiada pela fé.</p></div>
+    <ol class="story-timeline">
+      <li><div class="story-period">2 a 9 de janeiro de 2027</div><h3>Um novo destino: Natal</h3><p>Logo nos primeiros dias do ano, Duda e Lê planejam viajar para Natal, no Rio Grande do Norte, no Nordeste do Brasil. Entre os dias 2 e 9 de janeiro, esperam viver novas aventuras, aproveitar as praias, guardar muitas fotografias e começar 2027 com mais uma viagem especial. Será apenas o início de um ano que desejam preencher com descobertas, experiências e novas memórias juntos.</p></li>
+      <li><div class="story-period">Os sonhos de 2027</div><h3>Os primeiros passos para uma família</h3><p>Para Duda e Lê, 2027 tem um significado muito maior do que a chegada de um novo ano. Eles pretendem morar juntos, construir um lar, planejar o casamento e, se Deus quiser, realizar o sonho de ter um filho. Esperam dar passos concretos em direção ao matrimônio, fazer novas viagens e celebrar duas datas especiais: um ano desde o primeiro beijo, em 15 de fevereiro de 2027, e o primeiro aniversário do namoro oficial, em 29 de agosto de 2027. Querem conquistar, lado a lado, tantas coisas que começaram a imaginar nas primeiras conversas de janeiro de 2026. Com fé, querem viver cada etapa no seu tempo, cuidando um do outro e pedindo que Deus abençoe a família que sonham constituir.</p></li>
+      <li><div class="story-period">Uma história em construção</div><h3>O “felizes para sempre”, escrito a dois</h3><p>A princesa que Leandro via em Eduarda, tão parecida aos seus olhos com as princesas dos contos de fadas, como Branca de Neve e Cinderela, tornou-se sua companheira na vida real. E a história de ambos, como aquelas que começam com “era uma vez”, guarda um futuro cheio de esperança. Duda e Lê sonham com um amor que dure a vida inteira, com uma família unida e com um lar abençoado. O mais bonito é que ainda há incontáveis capítulos por escrever — e o seu “felizes para sempre” será construído por eles, dia após dia, com amor, cuidado e fé.</p></li>
+    </ol>
+
+  </div>
+</section>
+<section class="finale" id="final" data-title="Para sempre"><div><div class="heart" aria-hidden="true">♡</div><p class="eyebrow">O próximo capítulo</p><h2>Entre tantas histórias,<br><em>eles escolheram escrever a sua.</em></h2><p>Que o melhor dessa história ainda esteja por vir.</p><a class="start" href="#inicio">Reviver a história</a></div><span class="prototype">35 lembranças · e tantas outras por viver</span></section></main>
+<dialog id="viewer" aria-label="Visualizador de fotografias"><div class="dialog-head"><span id="viewerTitle">Álbum</span><button id="close" aria-label="Fechar">×</button></div><div class="full-photo" id="fullPhoto" aria-label="Fotografia do álbum"></div><p class="dialog-caption" id="viewerCaption"></p><div class="dialog-controls"><button id="prev" aria-label="Foto anterior">‹</button><span id="counter"></span><button id="next" aria-label="Próxima foto">›</button></div></dialog>
+<script>
+// Calendar-day arithmetic in São Paulo: independent of DST or device timezone.
+const LOVE_START_YEAR=2026,LOVE_START_MONTH=2,LOVE_START_DAY=15,DAY_MS=86400000;
+const loveDateFormatter=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',year:'numeric',month:'numeric',day:'numeric'});
+function calendarDay(now){const parts=Object.fromEntries(loveDateFormatter.formatToParts(now).filter(p=>p.type!=='literal').map(p=>[p.type,Number(p.value)]));return {year:parts.year,month:parts.month,day:parts.day}}
+function relationshipStats(today){
+ const {year,month,day}=today, current=Date.UTC(year,month-1,day), start=Date.UTC(LOVE_START_YEAR,LOVE_START_MONTH-1,LOVE_START_DAY);
+ const totalDays=Math.max(0,Math.round((current-start)/DAY_MS));
+ const completeMonths=Math.max(0,(year-LOVE_START_YEAR)*12+month-LOVE_START_MONTH-(day<LOVE_START_DAY?1:0));
+ const years=Math.floor(completeMonths/12),months=completeMonths%12;
+ const boundary=Date.UTC(LOVE_START_YEAR,LOVE_START_MONTH-1+completeMonths,LOVE_START_DAY);
+ const remainder=Math.max(0,Math.round((current-boundary)/DAY_MS));
+ let nextYear=Math.max(LOVE_START_YEAR+1,year);
+ if(current>Date.UTC(nextYear,LOVE_START_MONTH-1,LOVE_START_DAY))nextYear++;
+ const next=Date.UTC(nextYear,LOVE_START_MONTH-1,LOVE_START_DAY),previous=Date.UTC(nextYear-1,LOVE_START_MONTH-1,LOVE_START_DAY);
+ const daysLeft=Math.max(0,Math.round((next-current)/DAY_MS));
+ const progress=Math.min(100,Math.max(0,(current-previous)/(next-previous)*100));
+ return {totalDays,years,months,remainder,completeMonths,nextYear,anniversaryNumber:nextYear-LOVE_START_YEAR,daysLeft,progress};
+}
+const loveNumber=new Intl.NumberFormat('pt-BR');
+function updateLoveClock(){
+ const stats=relationshipStats(calendarDay(new Date()));
+ const set=(id,v)=>document.getElementById(id).textContent=v;
+ set('loveDays',loveNumber.format(stats.totalDays));set('loveYears',stats.years);set('loveMonths',stats.months);set('loveRemainder',stats.remainder);
+ set('anniversaryTitle',stats.daysLeft===0?'Hoje é o aniversário do primeiro beijo!':'Para '+stats.anniversaryNumber+(stats.anniversaryNumber===1?' ano juntos':' anos juntos'));
+ set('anniversaryDays',stats.daysLeft===0?'♡ Hoje':stats.daysLeft+(stats.daysLeft===1?' dia':' dias'));
+ set('anniversaryDate','15 de fevereiro de '+stats.nextYear);
+ set('anniversaryFraction',Math.floor(stats.progress)+'%');
+ document.getElementById('anniversaryBar').style.width=stats.progress+'%';
+ document.getElementById('anniversaryProgress').setAttribute('aria-valuenow',Math.round(stats.progress));
+}
+updateLoveClock();setInterval(updateLoveClock,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateLoveClock()});window.addEventListener('pageshow',updateLoveClock);
+
+const chapters=[...document.querySelectorAll('main>section')], rail=document.getElementById('rail');
+chapters.forEach((s)=>{const a=document.createElement('a');a.href='#'+s.id;a.setAttribute('aria-label',s.dataset.title);rail.append(a)});
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let ticking=false;
+// Photos are dealt into their places as each group enters the viewport.
+if(!motion.matches&&'IntersectionObserver' in window){
+ const dealer=new IntersectionObserver(entries=>{entries.forEach(entry=>{
+  if(!entry.isIntersecting)return;
+  const group=entry.target;
+  group.classList.add('memories-arrived');
+  dealer.unobserve(group);
+ })},{threshold:.12});
+ document.querySelectorAll('.timeline-photos').forEach(group=>{
+  group.querySelectorAll('.timeline-photo').forEach((card,i)=>{
+   card.style.setProperty('--memory-delay',i*105+'ms');
+   card.style.setProperty('--memory-tilt',(i%2?9:-9)+'deg');
+  });
+  dealer.observe(group);
+ });
+}
+function update(){
+ const y=scrollY,h=document.documentElement.clientHeight;
+ document.getElementById('progress').style.width=(y/Math.max(1,document.documentElement.scrollHeight-h)*100)+'%';
+ let best=0,dist=Infinity;
+ chapters.forEach((s,i)=>{const r=s.getBoundingClientRect(),d=Math.abs(r.top+h*.2);if(r.top<h*.45&&r.bottom>h*.45){best=i;dist=0}else if(d<dist){best=i;dist=d}});
+ [...rail.children].forEach((a,i)=>{a.classList.toggle('active',i===best);if(i===best)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ document.getElementById('chapterStatus').textContent=chapters[best].dataset.title;ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});addEventListener('resize',()=>requestAnimationFrame(update));update();
+for(const sec of [document.querySelector('.hero'),document.querySelector('.finale')]){for(let i=0;i<35;i++){let e=document.createElement('i');e.className='spark';e.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;--d:'+(5+Math.random()*8)+'s;animation-delay:'+(-Math.random()*10)+'s';sec.append(e)}}
+const dlg=document.getElementById('viewer'),memoryCards=[...document.querySelectorAll('.timeline-photo')];let photo=0,openedCard=null;
+function showPhoto(){
+ const card=memoryCards[photo],original=card.querySelector('img'),frame=document.getElementById('fullPhoto');
+ document.getElementById('viewerTitle').textContent=card.closest('section').dataset.title;
+ const img=document.createElement('img');img.src=original.getAttribute('src');img.alt=original.alt;img.decoding='async';
+ frame.replaceChildren(img);document.getElementById('viewerCaption').textContent=original.alt;
+ document.getElementById('counter').textContent=(photo+1)+' / '+memoryCards.length;
+}
+function step(n){photo=(photo+n+memoryCards.length)%memoryCards.length;showPhoto()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-memory]');if(!b)return;openedCard=b;photo=memoryCards.indexOf(b);showPhoto();dlg.showModal();document.body.style.overflow='hidden'});
+document.getElementById('close').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{document.body.style.overflow='';if(openedCard)openedCard.focus({preventScroll:true})});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+let touchX=0,touchY=0;const fullPhoto=document.getElementById('fullPhoto');
+fullPhoto.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});
+fullPhoto.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)step(dx<0?1:-1)},{passive:true});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+// Official, inline YouTube music player. Loading only after a visitor asks to listen.
+const sound=document.getElementById('sound'),musicPlayer=document.getElementById('musicPlayer'),musicVideo=document.getElementById('musicVideo');
+function closeMusic(){musicVideo.replaceChildren();musicPlayer.hidden=true;sound.setAttribute('aria-expanded','false');document.getElementById('soundText').textContent='Ouvir Iris';}
+function openMusic(){
+ musicPlayer.hidden=false;sound.setAttribute('aria-expanded','true');document.getElementById('soundText').textContent='Fechar player';
+ const iframe=document.createElement('iframe');iframe.title='Goo Goo Dolls – Iris (YouTube)';iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.src='https://www.youtube.com/embed/NdYWuo9OFAw?autoplay=1&playsinline=1&controls=1&loop=1&playlist=NdYWuo9OFAw&rel=0';musicVideo.replaceChildren(iframe);
+}
+sound.addEventListener('click',()=>musicPlayer.hidden?openMusic():closeMusic());
+document.getElementById('closeMusic').addEventListener('click',closeMusic);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!musicPlayer.hidden&&!dlg.open){closeMusic();sound.focus()}});
+// Do not obscure the official music player behind the full-screen photo dialog.
+document.addEventListener('click',e=>{if(e.target.closest('[data-memory]')&&!musicPlayer.hidden)closeMusic()},true);
+</script></body></html>
