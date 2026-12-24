@@ -137,19 +137,6 @@ header{height:calc(64px + env(safe-area-inset-top));padding-left:max(18px,env(sa
 .days-total{margin:5px 0 11px}
 .clock-units{margin-bottom:12px;padding:9px 0}
 }
-/* The official YouTube player stays visible and available while exploring. */
-.music-player[hidden]{display:none!important}
-.music-player{position:fixed;z-index:30;bottom:max(22px,env(safe-area-inset-bottom));right:max(20px,env(safe-area-inset-right));width:min(390px,calc(100vw - 32px));max-width:100%;padding:12px;background:#251721f2;border:1px solid #e9bfa65e;border-radius:16px;box-shadow:0 15px 55px #0b070dd6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.music-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
-.music-head>div{display:grid;gap:1px;padding-left:3px}
-.music-head strong{font:400 23px/1 Georgia;color:#fce2ce}
-.music-head span{font:12px/1.4 Arial;color:#dcb5a7}
-.music-head button{width:44px;height:44px;flex:none;border:1px solid #e7b9a74f;background:#402a36;border-radius:50%;font:24px/1 Arial}
-.music-video{width:100%;height:max(200px,calc(min(390px,100vw - 32px)*.56));background:#0d080c}
-.music-video iframe{width:100%;height:100%;border:0;display:block}
-.music-link{display:block;text-align:center;font:12px/1.4 Arial;color:#e6bfae;padding:10px 4px 3px;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:760px){.music-player{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:min(340px,calc(100vw - 20px));padding:10px}.music-video{height:max(200px,calc(min(340px,100vw - 20px)*.56))}}
-@media(orientation:landscape) and (max-height:410px){.music-player{padding:6px;bottom:7px}.music-head{margin-bottom:4px}.music-link{padding:6px 0 0}}
 /* Personal photo collection, retaining the original image proportions. */
 .hero:before{background-size:cover,cover;background-position:center,center 68%;opacity:.53;filter:saturate(.88)}
 .finale:before{background-image:linear-gradient(#170e15a0,#170e15c0),url('fotos/35.jpeg');background-size:cover,cover;background-position:center,center 63%;opacity:.4}
@@ -219,9 +206,6 @@ dialog::backdrop{background:#5d3e4a86;backdrop-filter:blur(8px)}
 .dialog-head button,.dialog-controls button{background:#f3e1e8;color:#8f5670;border-color:#e2c0ce}
 .dialog-controls span{color:#95687a}
 .full-photo{background:#f0e7ea}
-.music-player{background:#fffafbf5;color:#5a414b;border-color:#e4c9d1;box-shadow:0 16px 55px #77516645}
-.music-head strong{color:#68434f}.music-head span{color:#a17485}
-.music-head button{background:#f2e2e8;color:#815265;border-color:#e5cbd4}.music-link{color:#976278}
 @media (hover:hover) and (pointer:fine){.photo:hover{box-shadow:0 22px 45px #76526765}}
 @media(max-width:760px){.rail a,.rail a.active{background:transparent;box-shadow:none}.rail a:after{border-color:#bb94a4}.rail a.active:after{background:#a46077;box-shadow:0 0 9px #c18ca278}.album .photo{box-shadow:0 12px 32px #76526735}.hero:before{background-position:center,center 40%}}
 /* Photographic backgrounds, with selective white gradients rather than blurred photos. */
@@ -337,13 +321,19 @@ header .brand img{width:52px;height:52px;border-radius:20%;box-shadow:0 2px 8px 
 @media(max-width:900px){header .status{display:none}}
 @media(max-width:760px){header .brand{gap:7px}header .brand img{width:40px;height:40px}}
 @media(max-width:450px){header .brand-name{line-height:1.07}header .brand-name span{display:block}header .sound{padding:8px 10px;gap:6px}}
+
+/* Compact soundtrack control, with the current recording underneath. */
+.sound-label{display:grid;text-align:left;min-width:0;gap:3px}
+#soundStatus{font-size:10px;line-height:1.12;opacity:.8;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:140px}
+#soundStatus:not(.is-playing){display:none}
+.song-play{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:4px 0;text-decoration:underline;text-decoration-color:#b88698;text-underline-offset:4px}
+.song-play:hover{color:#7b4d64}
+@media(max-width:450px){#soundStatus{max-width:96px;font-size:9px}.sound-label{gap:2px}header .sound{font-size:11px}}
 </style></head><body>
-<div class="progress" id="progress"></div><header><a class="brand" href="#inicio" aria-label="Voltar ao início"><img src="el-180.png" width="52" height="52" alt=""><span class="brand-name">entre nós, <span>Duda e Lê.</span></span></a><div class="status" id="chapterStatus">Uma história de amor</div><button class="sound" id="sound" type="button" aria-expanded="false" aria-controls="musicPlayer"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="soundText">Ouvir Iris</span></button></header>
-<aside class="music-player" id="musicPlayer" aria-label="Trilha sonora" hidden>
-  <div class="music-head"><div><strong>Iris</strong><span>Goo Goo Dolls</span></div><button type="button" id="closeMusic" aria-label="Fechar e parar a música">×</button></div>
-  <div class="music-video" id="musicVideo"></div>
-  <a class="music-link" href="https://www.youtube.com/watch?v=NdYWuo9OFAw" target="_blank" rel="noopener noreferrer">Ouvir no YouTube</a>
-</aside>
+<div class="progress" id="progress"></div><header><a class="brand" href="#inicio" aria-label="Voltar ao início"><img src="el-180.png" width="52" height="52" alt=""><span class="brand-name">entre nós, <span>Duda e Lê.</span></span></a><div class="status" id="chapterStatus">Uma história de amor</div><button class="sound" id="sound" type="button" aria-pressed="false" aria-describedby="soundStatus"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label"><span id="soundText">Ouvir trilha</span><span id="soundStatus" role="status">Trilha sonora</span></span></button></header>
+<audio id="track-iris" src="audio/iris.mp3" autoplay preload="auto" loop playsinline></audio>
+<audio id="track-sempre" src="audio/pra-sempre-com-voce.mp3" preload="metadata" loop playsinline></audio>
+<audio id="track-panda" src="audio/eu-te-seguro.mp3" preload="metadata" loop playsinline></audio>
 <nav class="rail" id="rail" aria-label="Capítulos"></nav>
 <main><section class="hero" id="inicio" data-title="Uma história de amor"><div class="hero-inner"><div class="hero-message"><p class="eyebrow">Uma história de amor</p><h1>Entre <em>nós,</em><span class="couple-names">Duda e Lê.</span></h1><p class="hero-line">Há encontros que mudam para sempre a forma de enxergar o mundo.</p></div><div class="love-clock" aria-label="Tempo desde o primeiro beijo de Duda e Lê"><div class="clock-date"><span aria-hidden="true">♡</span> Desde o primeiro beijo, em 15/02/2026</div><div class="days-total"><span id="loveDays">—</span><span class="days-label">dias juntos</span></div><div class="clock-units" aria-label="Tempo juntos em anos, meses e dias"><div><strong id="loveYears">—</strong><span>anos</span></div><div><strong id="loveMonths">—</strong><span>meses</span></div><div><strong id="loveRemainder">—</strong><span>dias</span></div></div><div class="anniversary"><div class="anniversary-top"><span id="anniversaryTitle">Próximo aniversário do primeiro beijo</span><strong id="anniversaryDays">—</strong></div><div class="anniversary-progress" role="progressbar" aria-label="Progresso até o aniversário" aria-valuemin="0" aria-valuemax="100" id="anniversaryProgress"><div id="anniversaryBar"></div></div><div class="anniversary-bottom"><span id="anniversaryDate">15 de fevereiro</span><span id="anniversaryFraction">—</span></div></div></div><a class="start" href="#como-comecou">Conhecer a história <span aria-hidden="true">♡</span></a></div><div class="scroll-hint">Deslize para explorar</div></section>
 <section class="story-prelude" id="como-comecou" data-title="Era uma vez...">
@@ -351,7 +341,7 @@ header .brand img{width:52px;height:52px;border-radius:20%;box-shadow:0 2px 8px 
     <div class="story-heading"><p class="eyebrow">O início de tudo</p><h2>Era uma <em>vez...</em></h2><p>A história de Duda e Lê começou muito antes que os dois se encontrassem pessoalmente.</p></div>
     <ol class="story-timeline">
       <li><div class="story-period">Final de 2025</div><h3>Quando a vida os aproximou</h3><p>2025 não foi um ano fácil para Duda nem para Lê. Mas, quando o ano se aproximava do fim, as primas de Lê tiveram a ideia de apresentá-los. Elas incentivaram Eduarda a conhecê-lo, e ela passou a segui-lo no Instagram. Nenhum dos dois imaginava que aquele simples gesto seria o início de uma história tão especial.</p></li>
-      <li><div class="story-period">Janeiro de 2026</div><h3>Antes mesmo do primeiro encontro</h3><p>Leandro iniciou uma conversa com Eduarda pelo Instagram. Ao longo de janeiro de 2026, as mensagens pelas redes sociais se tornaram cada vez mais frequentes. Aos poucos, os dois foram se conhecendo de verdade. Uma das músicas que marcou aquelas primeiras conversas foi <em>Pra Sempre Com Você</em>, de Jorge &amp; Mateus. Mesmo antes de se encontrarem pessoalmente, Duda e Lê já falavam sobre casamento, sobre construir uma vida juntos e sobre o futuro que sonhavam viver.</p><figure class="song-memory"><blockquote>“A gente se conheceu há pouco tempo”</blockquote><figcaption><a href="https://www.jorgeemateus.com.br/videos/jorge-mateus-pra-sempre-com-voce-como-sempre-feito-nunca-video-oficial/" target="_blank" rel="noopener noreferrer">Pra Sempre Com Você — Jorge &amp; Mateus</a></figcaption></figure></li>
+      <li data-soundtrack="sempre"><div class="story-period">Janeiro de 2026</div><h3>Antes mesmo do primeiro encontro</h3><p>Leandro iniciou uma conversa com Eduarda pelo Instagram. Ao longo de janeiro de 2026, as mensagens pelas redes sociais se tornaram cada vez mais frequentes. Aos poucos, os dois foram se conhecendo de verdade. Uma das músicas que marcou aquelas primeiras conversas foi <em>Pra Sempre Com Você</em>, de Jorge &amp; Mateus. Mesmo antes de se encontrarem pessoalmente, Duda e Lê já falavam sobre casamento, sobre construir uma vida juntos e sobre o futuro que sonhavam viver.</p><figure class="song-memory"><blockquote>“A gente se conheceu há pouco tempo”</blockquote><figcaption><button type="button" class="song-play" data-play-track="sempre">♪ Pra Sempre Com Você — Jorge &amp; Mateus</button></figcaption></figure></li>
       <li><div class="story-period">Fevereiro de 2026</div><h3>Finalmente, frente a frente</h3><p>Durante o Carnaval de 2026, Lê foi até Fátima Paulista, em Turmalina, no interior de São Paulo, para finalmente conhecer Duda. O que havia começado por uma tela ganhou vida. E foi no dia 15 de fevereiro que os dois começaram a escrever, juntos, a sua história de amor.</p></li>
     </ol>
 
@@ -412,7 +402,7 @@ header .brand img{width:52px;height:52px;border-radius:20%;box-shadow:0 2px 8px 
       <li><div class="story-period">Agosto de 2026</div><h3>Uma surpresa guardada em segredo</h3><p>Leandro costumava dizer que não gostava de usar alianças. Eduarda, embora gostasse da ideia, respeitava a opinião dele e não esperava receber uma no pedido de namoro. Mas Lê tinha outros planos: adorava surpreendê-la e, cerca de uma semana antes do grande dia, procurou Bruna, irmã de Duda, para descobrir discretamente o tamanho do dedo dela e entender de quais modelos ela gostaria. Com a ajuda de Bruna, confirmou que uma aliança seria realmente especial para Eduarda.</p></li>
       <li><div class="story-period">Os preparativos</div><h3>Uma aliança digna de um conto de fadas</h3><p>Depois de pesquisar, Leandro foi à Vivara, em um shopping de São Bernardo do Campo, e escolheu a aliança acompanhada de um anel solitário. Assim como o primeiro anel que havia dado a Duda no aniversário dela, aqueles anéis tinham um significado especial: eram destinados à princesa que ele via nela. Enquanto Eduarda imaginava que o pedido viria sem aliança, Lê preparava exatamente a surpresa que ela não esperava.</p></li>
       <li><div class="story-period">29 de agosto de 2026</div><h3>O dia do sim e do primeiro eu te amo</h3><p>Naquela manhã, Leandro entregou a aliança e o solitário a Eduarda e fez o pedido de namoro. Foi um momento de muita felicidade para os dois, marcado também pela primeira declaração de amor de Lê: ele disse a ela que a amava. A partir daquele dia, o namoro tornou-se oficial, e os sonhos de casar, ter filhos, conquistar a própria casa e formar uma família ganharam um novo significado. Duda e Lê não apenas imaginavam um futuro juntos: haviam escolhido começar a construí-lo.</p><div class="timeline-photos single" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="22" aria-label="Ampliar: As alianças, uma nova fase"><img src="fotos/22.jpeg" alt="As alianças, uma nova fase" loading="lazy" decoding="async"><span class="memory-caption">As alianças, uma nova fase</span></button></div></li>
-      <li><div class="story-period">Daquele dia em diante</div><h3>Cinquenta eu te amo por dia</h3><p>Desde aquela primeira declaração, os dois passaram a dizer que se amavam tantas vezes ao dia que os cinquenta “eu te amo” por dia viraram uma brincadeira carinhosa e parte da história deles. A música preferida de Eduarda, <em>Eu Te Seguro</em>, do cantor Panda, expressava justamente esse carinho e a vontade de transmitir segurança a quem se ama. Leandro também foi aprendendo a cantá-la, e os dois passaram a cantá-la juntos, compartilhando mais uma canção que traduzia um pedacinho do amor que estavam vivendo.</p><figure class="song-memory"><figcaption><a href="https://www.youtube.com/watch?v=kI6ywewtYkc" target="_blank" rel="noopener noreferrer">Eu Te Seguro — Panda · ouvir a música</a></figcaption></figure><div class="timeline-photos" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="23" aria-label="Ampliar: Um passeio junto ao mar"><img src="fotos/23.jpeg" alt="Um passeio junto ao mar" loading="lazy" decoding="async"><span class="memory-caption">Um passeio junto ao mar</span></button><button class="timeline-photo" type="button" data-memory="24" aria-label="Ampliar: Parceiros de treino"><img src="fotos/24.jpeg" alt="Parceiros de treino" loading="lazy" decoding="async"><span class="memory-caption">Parceiros de treino</span></button></div></li>
+      <li data-soundtrack="panda"><div class="story-period">Daquele dia em diante</div><h3>Cinquenta eu te amo por dia</h3><p>Desde aquela primeira declaração, os dois passaram a dizer que se amavam tantas vezes ao dia que os cinquenta “eu te amo” por dia viraram uma brincadeira carinhosa e parte da história deles. A música preferida de Eduarda, <em>Eu Te Seguro</em>, do cantor Panda, expressava justamente esse carinho e a vontade de transmitir segurança a quem se ama. Leandro também foi aprendendo a cantá-la, e os dois passaram a cantá-la juntos, compartilhando mais uma canção que traduzia um pedacinho do amor que estavam vivendo.</p><figure class="song-memory"><figcaption><button type="button" class="song-play" data-play-track="panda">♪ Eu Te Seguro — Panda</button></figcaption></figure><div class="timeline-photos" aria-label="Fotografias deste momento"><button class="timeline-photo" type="button" data-memory="23" aria-label="Ampliar: Um passeio junto ao mar"><img src="fotos/23.jpeg" alt="Um passeio junto ao mar" loading="lazy" decoding="async"><span class="memory-caption">Um passeio junto ao mar</span></button><button class="timeline-photo" type="button" data-memory="24" aria-label="Ampliar: Parceiros de treino"><img src="fotos/24.jpeg" alt="Parceiros de treino" loading="lazy" decoding="async"><span class="memory-caption">Parceiros de treino</span></button></div></li>
     </ol>
 
   </div>
@@ -539,16 +529,241 @@ let touchX=0,touchY=0;const fullPhoto=document.getElementById('fullPhoto');
 fullPhoto.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});
 fullPhoto.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)step(dx<0?1:-1)},{passive:true});
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
-// Official, inline YouTube music player. Loading only after a visitor asks to listen.
-const sound=document.getElementById('sound'),musicPlayer=document.getElementById('musicPlayer'),musicVideo=document.getElementById('musicVideo');
-function closeMusic(){musicVideo.replaceChildren();musicPlayer.hidden=true;sound.setAttribute('aria-expanded','false');document.getElementById('soundText').textContent='Ouvir Iris';}
-function openMusic(){
- musicPlayer.hidden=false;sound.setAttribute('aria-expanded','true');document.getElementById('soundText').textContent='Fechar player';
- const iframe=document.createElement('iframe');iframe.title='Goo Goo Dolls – Iris (YouTube)';iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.src='https://www.youtube.com/embed/NdYWuo9OFAw?autoplay=1&playsinline=1&controls=1&loop=1&playlist=NdYWuo9OFAw&rel=0';musicVideo.replaceChildren(iframe);
-}
-sound.addEventListener('click',()=>musicPlayer.hidden?openMusic():closeMusic());
-document.getElementById('closeMusic').addEventListener('click',closeMusic);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!musicPlayer.hidden&&!dlg.open){closeMusic();sound.focus()}});
-// Do not obscure the official music player behind the full-screen photo dialog.
-document.addEventListener('click',e=>{if(e.target.closest('[data-memory]')&&!musicPlayer.hidden)closeMusic()},true);
+// Soundtrack recorded by the artists, using the three audio files supplied by the site owner.
+(() => {
+  const button = document.getElementById('sound');
+  const label = document.getElementById('soundText');
+  const status = document.getElementById('soundStatus');
+  const tracks = {
+    iris: { title: 'Iris', artist: 'Goo Goo Dolls', el: document.getElementById('track-iris') },
+    sempre: { title: 'Pra Sempre Com Você', artist: 'Jorge & Mateus', el: document.getElementById('track-sempre') },
+    panda: { title: 'Eu Te Seguro', artist: 'Panda', el: document.getElementById('track-panda') }
+  };
+  const entries = Object.entries(tracks);
+  const markers = [...document.querySelectorAll('[data-soundtrack]')];
+  const FADE = 2.2;
+  let context, graphReady = false, primed = false;
+  let active = null, desired = 'iris', lastMarker = 'iris';
+  let enabled = false, manuallyPaused = false, request = 0, scrollTimer;
+  let gesturePending = false;
+
+  function setupGraph() {
+    if (graphReady) return;
+    graphReady = true;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) throw new Error('Web Audio indisponível');
+      context = new AudioCtx();
+      for (const [, track] of entries) {
+        const source = context.createMediaElementSource(track.el);
+        track.gain = context.createGain();
+        // Preserve the level of native autoplay when switching to Web Audio.
+        const level = track.key === active ? track.el.volume : 0;
+        clearTimeout(track.pauseTimer);
+        cancelAnimationFrame(track.frame);
+        track.gain.gain.value = level;
+        source.connect(track.gain).connect(context.destination);
+        track.el.volume = 1;
+      }
+    } catch (e) {
+      // Native volume is a fallback on browsers without Web Audio.
+      console.warn('Trilha sonora: usando controle de áudio nativo', e);
+      for (const [, track] of entries) if (!track.gain) track.el.volume = 0;
+    }
+  }
+
+  function setLevel(track, level, seconds = 0) {
+    clearTimeout(track.pauseTimer);
+    cancelAnimationFrame(track.frame);
+    if (track.gain) {
+      const param = track.gain.gain, now = context.currentTime;
+      if (typeof param.cancelAndHoldAtTime === 'function') {
+        param.cancelAndHoldAtTime(now);
+      } else {
+        const current = param.value;
+        param.cancelScheduledValues(now);
+        param.setValueAtTime(current, now);
+      }
+      if (seconds) param.linearRampToValueAtTime(level, now + seconds);
+      else param.setValueAtTime(level, now);
+    } else {
+      const from = track.el.volume, start = performance.now();
+      if (!seconds) track.el.volume = level;
+      else {
+        const tick = (now) => {
+          const t = Math.min(1, (now - start) / (seconds * 1000));
+          track.el.volume = Math.max(0, Math.min(1, from + (level - from) * t));
+          if (t < 1) track.frame = requestAnimationFrame(tick);
+        };
+        track.frame = requestAnimationFrame(tick);
+      }
+    }
+    if (!level) {
+      if (!seconds) track.el.pause();
+      else track.pauseTimer = setTimeout(() => {
+        if (active !== track.key) track.el.pause();
+      }, seconds * 1000 + 70);
+    }
+  }
+
+  for (const [key, track] of entries) {
+    track.key = key;
+    track.el.loop = true;
+    track.el.preload = key === 'iris' ? 'auto' : 'metadata';
+    track.el.setAttribute('playsinline', '');
+  }
+
+  function updateUI(error) {
+    const playing = enabled && !!active;
+    const song = tracks[active || desired];
+    button.classList.toggle('playing', playing);
+    button.setAttribute('aria-pressed', String(playing));
+    button.setAttribute('aria-label', playing ? 'Pausar trilha: ' + song.title : 'Ouvir trilha: ' + song.title);
+    button.title = song.title + ' — ' + song.artist;
+    label.textContent = playing ? 'Pausar ♫' : 'Ouvir trilha';
+    status.textContent = error || (playing ? song.title + ' · ' + song.artist : 'Trilha sonora pausada');
+    status.classList.toggle('is-playing', playing);
+  }
+
+  function pause() {
+    ++request;
+    enabled = false;
+    active = null;
+    for (const [, track] of entries) {
+      track.el.autoplay = false;
+      setLevel(track, 0);
+    }
+    updateUI();
+  }
+
+  // Unlock all three media elements during the first user gesture. Their gain
+  // is zero; only the chosen song is audible. This helps on mobile Safari.
+  function unlock(target) {
+    if (primed) return null;
+    primed = true;
+    let targetPromise;
+    for (const [key, track] of entries) {
+      if (key !== target && key !== active) setLevel(track, 0);
+      const promise = track.el.play();
+      if (key === target) targetPromise = promise;
+      else Promise.resolve(promise).then(() => {
+        if (key !== desired && key !== active) track.el.pause();
+      }).catch(() => {});
+    }
+    return targetPromise;
+  }
+
+  async function playTrack(key, gesture = false) {
+    desired = key;
+    if (!enabled && !gesture) { updateUI(); return; }
+    if (!gesture && active === key && !tracks[key].el.paused) {
+      // Invalidate an earlier, still-pending play() when scrolling back quickly.
+      ++request;
+      for (const [id, track] of entries) {
+        if (id !== key && !track.el.paused) setLevel(track, 0, FADE);
+      }
+      setLevel(tracks[key], 1, .2);
+      updateUI();
+      return;
+    }
+    const token = ++request;
+    // Start native unmuted audio first; a blocked AudioContext must not
+    // suppress native autoplay on browsers that allow it.
+    if (gesture) setupGraph();
+    if (context && context.state !== 'running') {
+      // Do not await a resume request that a browser may defer until interaction.
+      context.resume().catch(() => {});
+    }
+    const next = tracks[key];
+    if (active && active !== key && next.el.paused) setLevel(next, 0);
+    try {
+      const unlocked = gesture ? unlock(key) : null;
+      await (unlocked || next.el.play());
+      if (token !== request || !enabled) {
+        if (active !== key && (!enabled || desired !== key)) next.el.pause();
+        return;
+      }
+      if (context && context.state !== 'running' && !gesture) throw new Error('Interação necessária');
+      const previous = active;
+      active = key;
+      for (const [id, track] of entries) {
+        // Do not reopen an already paused outgoing track.
+        if (id === key) setLevel(track, 1, previous && previous !== key ? FADE : previous === key ? .15 : .65);
+        else if (!track.el.paused) setLevel(track, 0, previous ? FADE : 0);
+        else setLevel(track, 0);
+      }
+      updateUI();
+    } catch (error) {
+      if (token !== request) return;
+      console.info('Trilha sonora: o navegador pode exigir uma interação para iniciar.', error.name || error.message);
+      primed = false;
+      pause();
+      updateUI('Toque em qualquer parte da página para iniciar.');
+    }
+  }
+
+  function positionTrack() {
+    const threshold = window.innerHeight * .58;
+    let key = 'iris';
+    for (const marker of markers) {
+      if (marker.getBoundingClientRect().top <= threshold) key = marker.dataset.soundtrack;
+    }
+    return key;
+  }
+
+  function onScroll() {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const key = positionTrack();
+      if (key !== lastMarker) {
+        lastMarker = key;
+        desired = key;
+        if (enabled) playTrack(key);
+        else updateUI();
+      }
+    }, 180);
+  }
+
+  function startFromGesture(key) {
+    manuallyPaused = false;
+    enabled = true;
+    desired = key;
+    gesturePending = true;
+    playTrack(key, true).finally(() => { gesturePending = false; });
+  }
+
+  button.addEventListener('click', () => {
+    if (enabled && active) {
+      manuallyPaused = true;
+      pause();
+    } else startFromGesture(desired);
+  });
+
+  // If the browser requires activation, the first normal interaction with
+  // the page starts the soundtrack. Do not override an intentional pause or
+  // compete with the explicit music controls.
+  function onFirstInteraction(event) {
+    if (!event.isTrusted || manuallyPaused || gesturePending) return;
+    if (event.target?.closest?.('#sound, [data-play-track]')) return;
+    if (event.type === 'pointerdown' && event.pointerType !== 'mouse') return;
+    if (event.type === 'pointerup' && event.pointerType === 'mouse') return;
+    if (event.type === 'keydown' && (event.repeat || event.key === 'Escape' ||
+      event.ctrlKey || event.altKey || event.metaKey || event.shiftKey)) return;
+    if (primed && enabled && active && (!context || context.state === 'running')) return;
+    startFromGesture(active || positionTrack());
+  }
+  for (const type of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) {
+    document.addEventListener(type, onFirstInteraction, {capture: true, passive: true});
+  }
+  document.querySelectorAll('[data-play-track]').forEach(control => {
+    control.addEventListener('click', () => startFromGesture(control.dataset.playTrack));
+  });
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  addEventListener('pageshow', onScroll);
+  lastMarker = desired = positionTrack();
+  enabled = true;
+  playTrack(desired);
+})();
+
 </script></body></html>
