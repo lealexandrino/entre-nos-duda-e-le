@@ -341,7 +341,7 @@ header .brand img{width:52px;height:52px;border-radius:20%;box-shadow:0 2px 8px 
     <div class="story-heading"><p class="eyebrow">O início de tudo</p><h2>Era uma <em>vez...</em></h2><p>A história de Duda e Lê começou muito antes que os dois se encontrassem pessoalmente.</p></div>
     <ol class="story-timeline">
       <li><div class="story-period">Final de 2025</div><h3>Quando a vida os aproximou</h3><p>2025 não foi um ano fácil para Duda nem para Lê. Mas, quando o ano se aproximava do fim, as primas de Lê tiveram a ideia de apresentá-los. Elas incentivaram Eduarda a conhecê-lo, e ela passou a segui-lo no Instagram. Nenhum dos dois imaginava que aquele simples gesto seria o início de uma história tão especial.</p></li>
-      <li><div class="story-period">Janeiro de 2026</div><h3>Antes mesmo do primeiro encontro</h3><p>Leandro iniciou uma conversa com Eduarda pelo Instagram. Ao longo de janeiro de 2026, as mensagens pelas redes sociais se tornaram cada vez mais frequentes. Aos poucos, os dois foram se conhecendo de verdade. Uma das músicas que marcou aquelas primeiras conversas foi <em>Pra Sempre Com Você</em>, de Jorge &amp; Mateus. Mesmo antes de se encontrarem pessoalmente, Duda e Lê já falavam sobre casamento, sobre construir uma vida juntos e sobre o futuro que sonhavam viver.</p><figure class="song-memory" data-soundtrack="sempre" data-soundtrack-edge="bottom"><blockquote>“A gente se conheceu há pouco tempo”</blockquote><figcaption><button type="button" class="song-play" data-play-track="sempre">♪ Pra Sempre Com Você — Jorge &amp; Mateus</button></figcaption></figure></li>
+      <li><div class="story-period">Janeiro de 2026</div><h3>Antes mesmo do primeiro encontro</h3><p>Leandro iniciou uma conversa com Eduarda pelo Instagram. Ao longo de janeiro de 2026, as mensagens pelas redes sociais se tornaram cada vez mais frequentes. Aos poucos, os dois foram se conhecendo de verdade. Uma das músicas que marcou aquelas primeiras conversas foi <em>Pra Sempre Com Você</em>, de Jorge &amp; Mateus. Mesmo antes de se encontrarem pessoalmente, Duda e Lê já falavam sobre casamento, sobre construir uma vida juntos e sobre o futuro que sonhavam viver.</p><figure class="song-memory" data-soundtrack="sempre" data-soundtrack-threshold="0.65"><blockquote>“A gente se conheceu há pouco tempo”</blockquote><figcaption><button type="button" class="song-play" data-play-track="sempre">♪ Pra Sempre Com Você — Jorge &amp; Mateus</button></figcaption></figure></li>
       <li><div class="story-period">Fevereiro de 2026</div><h3>Finalmente, frente a frente</h3><p>Durante o Carnaval de 2026, Lê foi até Fátima Paulista, em Turmalina, no interior de São Paulo, para finalmente conhecer Duda. O que havia começado por uma tela ganhou vida. E foi no dia 15 de fevereiro que os dois começaram a escrever, juntos, a sua história de amor.</p></li>
     </ol>
 
@@ -706,11 +706,11 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='A
     let key = 'iris';
     for (const marker of markers) {
       const bounds = marker.getBoundingClientRect();
-      // Keep Iris until the entire January music reference has passed.
-      // Start Panda as the August 29 engagement chapter comes into view.
-      const reached = marker.dataset.soundtrackEdge === 'bottom'
-        ? bounds.bottom <= 0
-        : bounds.top <= window.innerHeight * .82;
+      // Begin the January crossfade as its music citation reaches the
+      // lower-middle viewport, so it is underway at the reading position.
+      // Panda keeps its earlier August 29 engagement entrance.
+      const threshold = Number(marker.dataset.soundtrackThreshold || .82);
+      const reached = bounds.top <= window.innerHeight * threshold;
       if (reached) key = marker.dataset.soundtrack;
     }
     return key;
