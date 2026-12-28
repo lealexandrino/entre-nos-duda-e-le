@@ -1,0 +1,31 @@
+.duda-access{border:1px solid #dab8c5;background:#fffdfbde;color:#9e6079;border-radius:999px;min-width:44px;min-height:44px;padding:8px 12px;font:13px Arial,sans-serif;display:inline-flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}
+.duda-access>span:first-child{font:26px/1 Georgia,serif}
+.duda-access-label{display:block}
+@media(max-width:760px){.duda-access{padding:0;justify-content:center;min-width:40px;min-height:40px;width:40px}.duda-access-label{display:none!important}header{gap:7px}.brand{min-width:0}.sound{flex-shrink:0}}
+@media(max-width:350px){.brand img{width:32px;height:32px}.brand-name{font-size:17px}.sound{padding:8px 9px}.duda-access{min-width:36px;width:36px}}
+.duda-access:focus-visible,.duda-note button:focus-visible,.duda-dialog button:focus-visible,.duda-dialog input:focus-visible,.duda-dialog select:focus-visible,.duda-note textarea:focus-visible{outline:3px solid #be91a5;outline-offset:3px}
+.duda-note{margin:24px 0 0;padding:14px 16px;background:#fffafb;border:1px solid #e9d5dd;border-radius:12px;color:#6a4656;font:15px/1.5 Arial,sans-serif}
+.duda-note-title{color:#955976;font:italic 19px/1.4 Georgia,serif;margin:0 0 5px;display:flex;align-items:center;gap:8px}
+.duda-note p,.duda-dialog p{font:14px/1.5 Arial,sans-serif;margin:5px 0 12px;color:#805d6b}
+.duda-note button,.duda-dialog button{font:13px/1.4 Arial,sans-serif;padding:10px 15px;border:1px solid #cfa8b8;border-radius:999px;background:#fff;color:#86556a;cursor:pointer;min-height:42px}
+.duda-note .duda-primary,.duda-dialog .duda-primary{background:#9c6079;color:white;border-color:#9c6079}
+.duda-note button:disabled,.duda-dialog button:disabled{opacity:.6;cursor:wait}
+.duda-note textarea,.duda-dialog input,.duda-dialog select{box-sizing:border-box;width:100%;border:1px solid #d9b7c5;background:#fff;border-radius:10px;color:#533744;font:16px/1.5 Arial,sans-serif;padding:12px;margin:5px 0 10px}
+.duda-note textarea{min-height:100px;resize:vertical}
+.duda-note .duda-entry{padding:12px 0;border-top:1px solid #ead8e0}
+.duda-entry-text{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.65 Georgia,serif;color:#593946}
+.duda-entry-date{font:12px/1.4 Arial,sans-serif;color:#9e7484;margin:7px 0}
+.duda-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.duda-dialog{position:fixed;inset:0;margin:auto;width:min(90vw,410px);max-height:85vh;overflow:auto;border:1px solid #e2c5d1;border-radius:22px;padding:24px;background:#fffaf9;color:#613f4d;box-shadow:0 20px 80px #49243d44;box-sizing:border-box}
+.duda-dialog::backdrop{background:#35232c80;backdrop-filter:blur(4px)}
+.duda-dialog h2{font:normal 30px/1.15 Georgia,serif;color:#6f4156;margin:0 35px 14px 0}
+.duda-dialog label{display:block;font:14px Arial,sans-serif;color:#795567}
+.duda-dialog .duda-close{position:absolute;right:14px;top:12px;min-width:42px;padding:0;font-size:23px}
+.duda-message{min-height:1.3em;font:13px/1.4 Arial,sans-serif;margin-top:9px;color:#8b485d}
+.duda-dialog[hidden],.duda-note [hidden]{display:none!important}
+.duda-note-locked{margin:16px 0 0;padding:0;border:0;border-radius:0;background:transparent}
+.duda-note-locked button{font-size:12px;padding:4px 0;min-height:30px;border:0;background:transparent;color:#a77a8b}
+.duda-import-label{margin-top:16px}
+.duda-local-state{border-left:2px solid #b58195;padding-left:10px}
+.duda-dialog .duda-show-password{border:0;background:transparent;padding:4px 0;margin:0 0 10px;min-height:28px;display:block}
+.duda-dialog [hidden]{display:none!important}
